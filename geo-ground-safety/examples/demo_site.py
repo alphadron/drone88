@@ -1,6 +1,6 @@
 """엔드투엔드 시연: 대지 등록 → 강우 주입 → 종합분석 Agent → 지도·보고서 저장.
 
-실행:  python examples/demo_site.py   (결과: out/demo_map.html, out/demo_report.html, out/demo_report.md)
+실행:  python examples/demo_site.py   (결과: out/demo_map.html, out/demo_report.html, out/demo_geology_report.html 등)
 KIGAM·KMA 키가 없으면 mock 자료로 동작한다.
 """
 
@@ -36,7 +36,8 @@ def main() -> None:
             "address": "서울특별시 관악구 (가상)",
             "boundary": demo_boundary(),
             "construction": {"excavation_depth_m": 12.0, "basement_floors": 3,
-                             "cut_slope": {"height_m": 8.0, "slope_ratio": "1:0.8", "length_m": 120.0},
+                             "cut_slope": {"height_m": 8.0, "slope_ratio": "1:0.8", "length_m": 120.0,
+                                           "aspect_deg": 135.0},
                              "adjacent_structures": True, "underground_utilities": True},
         }).json()
         sid = site["site_id"]
@@ -63,9 +64,20 @@ def main() -> None:
         (OUT / "demo_borings.geojson").write_text(
             json.dumps(c.post(f"/api/v1/sites/{sid}/reports?format=geojson").json(), ensure_ascii=False, indent=2),
             encoding="utf-8")
+        # 지반·지질 분석 보고서 (geo_expert) — 드론 사진측량으로 얻은 불연속면 3조를 함께 입력
+        geo_req = {"discontinuities": [
+            {"name": "J1", "kind": "sheeting", "dip": 35, "dip_direction": 140, "source": "드론 사진측량(시연값)"},
+            {"name": "J2", "kind": "joint", "dip": 70, "dip_direction": 230, "source": "드론 사진측량(시연값)"},
+            {"name": "J3", "kind": "joint", "dip": 80, "dip_direction": 320, "source": "드론 사진측량(시연값)"}]}
+        geo_rep = c.post("/api/v1/agents/geology_report/run", json={"site_id": sid, "params": geo_req}).json()
+        (OUT / "demo_geology_report.html").write_text(geo_rep["outputs"]["report"], encoding="utf-8")
+        (OUT / "demo_geology_report.md").write_text(
+            c.post(f"/api/v1/sites/{sid}/geology/report?format=md", json=geo_req).text, encoding="utf-8")
+        print(f"[5] 지질 보고서 Agent: {geo_rep['summary']}")
+
         agenda = c.post("/api/v1/agents/rnd_agenda/run", json={}).json()
         (OUT / "weekly_agenda.md").write_text(agenda["outputs"]["agenda_markdown"], encoding="utf-8")
-        print(f"[5] 산출물 저장: {OUT}")
+        print(f"[6] 산출물 저장: {OUT}")
 
 
 if __name__ == "__main__":

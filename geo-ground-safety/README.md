@@ -10,7 +10,7 @@
 | 언어·프레임워크 | Python 3.11+, FastAPI, pyproj, Shapely, folium(Leaflet) |
 | 좌표 원칙 | 모든 입력은 CRS 명시 절대좌표, 분석은 **EPSG:5186**(m), 표출은 **EPSG:4326** |
 | 실행 모드 | API Key가 없으면 mock 공급자로 동작하고, 키를 등록하면 실데이터로 자동 전환 |
-| 테스트 | `pytest` 29건 통과 |
+| 테스트 | `pytest` 54건 통과 |
 
 ---
 
@@ -40,11 +40,11 @@
         └──────────────┴─────────┬────────┴───────────────┴──────────────┘
                    PlatformContext (services · EventBus · Store)
         ┌──────────────┬─────────┴────────┬───────────────┐
-     [risk]         [boring]            [viz]          [report]
-   터파기·사면·강우   보링 위치·심도·시험   리스크 맵       MD·HTML·GeoJSON
+     [risk]      [boring]        [geo_expert]          [viz]       [report]
+ 터파기·사면·강우 보링 위치·심도  지질 전문가 해석·보고서   리스크 맵   MD·HTML·GeoJSON
         └──────────────┴─────────┬────────┴───────────────┘
                          AI Agent 계층 (agents/)
-   site_analysis · rain_watch · market_watch(월간) · rnd_agenda(주간)
+   site_analysis · geology_report · rain_watch · market_watch(월간) · rnd_agenda(주간)
 ```
 
 ### 설계 원칙
@@ -77,11 +77,13 @@ geo-ground-safety/
 │   │   ├── monitoring/  계측 수집·임계치(warning/action) 판정·알림
 │   │   ├── risk/        터파기·절토사면·강우 리스크 엔진 (요인별 가중합, 근거 노출)
 │   │   ├── boring/      보링 계획 생성 (리스크 지점 우선 + 최원점 배치 + 기존 공 재사용)
+│   │   ├── geo_expert/  지질 전문가 지식베이스·해석 엔진·운동학 해석·지반지질 보고서
 │   │   ├── viz/         Leaflet 지반 리스크 맵
 │   │   └── report/      조사·안전관리계획 초안 (Markdown·HTML·GeoJSON)
 │   ├── agents/          Agent 인터페이스, LLM 공급자(선택), 오케스트레이터, Agent 4종
 │   └── api/app.py       FastAPI 조립 (create_app 팩토리)
 ├── examples/demo_site.py  엔드투엔드 시연
+├── skills/                Claude Agent Skill (geology-site-report)
 ├── tests/                 단위·API·WebSocket·모듈 토글 테스트
 └── docs/                  설계 문서, 화면 캡처
 ```
@@ -129,6 +131,8 @@ pytest -q
 | `/api/v1/sites/{id}/borings/plan` | POST | 보링 위치(TM·WGS84), 심도, 시험항목 초안 |
 | `/api/v1/sites/{id}/rain/alerts` | GET | 강우 경보 (GREEN·YELLOW·ORANGE·RED)와 현장 조치 |
 | `/api/v1/sites/{id}/monitoring` | POST | 계측값 등록, 임계치 판정, 알림 |
+| `/api/v1/sites/{id}/geology/interpretation` | POST | 지질 전문가 해석 (암종·구조·예상 지층·지하수·위험·조사권고) |
+| `/api/v1/sites/{id}/geology/report?format=html\|md\|json` | POST | 지반·지질 분석 보고서 |
 | `/api/v1/sites/{id}/map` | GET | 지반 리스크 맵 (HTML) |
 | `/api/v1/sites/{id}/reports?format=html\|md\|geojson` | POST | 조사·안전관리계획 보고서 |
 | `/ws/sites/{id}/events` | WS | 실시간 이벤트 스트림 |
@@ -158,7 +162,17 @@ pytest -q
 * 심도는 `굴착심도 + max(5 m, 0.5 × 굴착심도)`이며 최소 10 m입니다. 풍화·연약층이면 +2 m, 단층 인접이면 +3 m를 더하고, 사면 상단은 사면고의 1.5배 이상으로 잡습니다.
 * 재사용 반경(기본 15 m) 안에 심도가 충분한 기존 보링이 있으면 신규 공을 생략합니다.
 
-### 6.3 강우 경보 (`modules/weather/alerts.py`)
+### 6.3 지반·지질 보고서 (`modules/geo_expert/`)
+KIGAM 지질도를 15개 암종·8개 지체구조 단위·22개 위험요인 지식베이스로 해석해 베테랑 지질기술자 수준의
+착수 전 지질검토 보고서를 만듭니다. 단층 거리 등급과 지질경계로 풍화심도를 보정한 **예상 주상도**,
+Markland **사면 운동학 해석**(평면·쐐기·전도), 지하수위와 굴착저면 비교, 지반정수 범위, 토사·리핑암·발파암 비율,
+가능성×영향도 **5×5 위험 매트릭스**, 위험요인과 짝을 이루는 **필수·권장 조사 권고**를 담습니다.
+LLM은 선택 사항이며, 서술에 사실 묶음 밖의 수치가 나오면 폐기합니다. 상세 설계와 기존 도구 조사 결과는
+[docs/geology-report.md](docs/geology-report.md)에 있습니다.
+
+![geology report](docs/images/demo_geology_report.png)
+
+### 6.4 강우 경보 (`modules/weather/alerts.py`)
 | 경보 | 시간강우 / 24h 누적 / 6h 예보 (mm) | 주요 조치 |
 |---|---|---|
 | YELLOW | 10 / 60 / 30 | 배수로·집수정 점검, 비닐보양 확인 |
@@ -174,6 +188,7 @@ pytest -q
 | Agent | 주기 | 역할 |
 |---|---|---|
 | `site_analysis` | 수동 | 지질 조회, 리스크, 보링계획, 보고서를 순서대로 실행. 비활성 모듈 단계는 `skipped`로 표시 |
+| `geology_report` | 수동 | 지질도 → 전문가 해석 → (선택) LLM 서술 → 지반·지질 보고서. 불연속면·지하수위 입력 시 반영 |
 | `rain_watch` | 10분 | 전체 대지 강우 경보를 평가하고 ORANGE 이상 대지를 보고 |
 | `market_watch` | 매월 1일 09:00 | 국내외 유사 플랫폼 8곳(국토지반정보, JIS, BGS, USGS, GSJ, GA, OpenGround, HoleBASE) 동향 보고 양식. 웹 조사는 주입형 `fetcher`로 연결 |
 | `rnd_agenda` | 매주 월 09:00 | 플랫폼 상태(mock 사용, 미확정 레이어, 비활성 모듈)를 점검해 주간회의 안건 자동 작성 |
@@ -212,7 +227,7 @@ MODULE = DroneDemModule()
 |---|---|
 | **v0.1 (현재)** | 모듈 뼈대, mock 기반 엔드투엔드, 규칙 기반 리스크와 보링 계획, 지도와 보고서, Agent 4종 |
 | v0.2 | KIGAM 키 연동과 레이어·필드 확정, 기상청 실연동, PostGIS 및 시계열 DB 저장소, 인증(JWT·RBAC) |
-| v0.3 | 드론 정사영상·DEM 모듈(사면경사·집수구역·배수경로), 국토지반정보 시추공 연계, DOCX·PDF 보고서 |
+| v0.3 | 지질 보고서 실데이터 검증·지식베이스 전문가 검수, 드론 정사영상·DEM 모듈(사면경사·집수구역·배수경로), 국토지반정보 시추공 연계, DOCX·PDF 보고서 |
 | v0.4 | 계측 데이터 기반 ML 리스크 모델, 강우 임계 학습, 3D 지반모델과 디지털트윈 연계 |
 
 사업화 연계 방안은 [docs/business.md](docs/business.md)에 정리했습니다.

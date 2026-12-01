@@ -41,7 +41,8 @@ class Report:
 
 
 def build_report(site: Site, geo: GeologyResult | None, risk: RiskResult | None, plan: BoringPlan | None,
-                 rain: RainAlert | None = None) -> Report:
+                 rain: RainAlert | None = None, extra_sections: list[dict[str, Any]] | None = None) -> Report:
+    """``extra_sections``: 다른 모듈(예: geo_expert)이 dict 로 넘기는 보강 섹션. 지질 현황(2장) 뒤에 삽입한다."""
     c = site.construction
     secs: list[Section] = []
 
@@ -75,6 +76,9 @@ def build_report(site: Site, geo: GeologyResult | None, risk: RiskResult | None,
     else:
         s2.paragraphs.append("지질자료가 조회되지 않았다.")
     secs.append(s2)
+    for x in extra_sections or []:
+        secs.append(Section(x["title"], list(x.get("paragraphs", [])), list(x.get("bullets", [])),
+                            [Table(t["headers"], t["rows"]) for t in x.get("tables", [])]))
 
     s3 = Section("3. 지반 리스크 분석")
     if risk:
