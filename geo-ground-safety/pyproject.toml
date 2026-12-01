@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "geosafe"
-version = "0.1.0"
+version = "0.2.0"
 description = "KIGAM 지오빅데이터 오픈플랫폼 기반 지반안전 기본계획 플랫폼 (GeoSafe)"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -17,11 +17,17 @@ dependencies = [
   "pyproj>=3.6",
   "shapely>=2.1",
   "folium>=0.16",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pillow>=10",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-asyncio>=0.23"]
 llm = ["anthropic>=0.40"]
+# AI 모듈 학습모델 추론·물성 추정 (없으면 baseline 으로 동작)
+ai = ["scikit-learn>=1.4", "onnxruntime>=1.17"]
+yolo = ["ultralytics>=8.2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

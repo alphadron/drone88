@@ -30,6 +30,7 @@ class Section:
     paragraphs: list[str] = field(default_factory=list)
     bullets: list[str] = field(default_factory=list)
     tables: list[Table] = field(default_factory=list)
+    figures: list[tuple[str, str]] = field(default_factory=list)  # (캡션, HTML 조각: <img>/<svg>)
 
 
 @dataclass
@@ -41,7 +42,7 @@ class Report:
 
 
 def build_report(site: Site, geo: GeologyResult | None, risk: RiskResult | None, plan: BoringPlan | None,
-                 rain: RainAlert | None = None) -> Report:
+                 rain: RainAlert | None = None, ai: dict | None = None) -> Report:
     c = site.construction
     secs: list[Section] = []
 
@@ -112,12 +113,20 @@ def build_report(site: Site, geo: GeologyResult | None, risk: RiskResult | None,
                    "임계치 초과 시 담당자 알림 → 출입통제 → 지반기술자 확인 → 조치 이력 기록"]
     secs.append(s5)
 
-    s6 = Section("6. 데이터 출처·가정·검토")
+    if ai and any(ai.get(k) for k in ("landslide", "kinematics", "joints", "rocks", "geoprops")):
+        secs += ai_sections(ai)
+
+    s6 = Section(f"{7 if (ai and len(secs) > 5) else 6}. 데이터 출처·가정·검토")
     prov = (risk.provenance if risk else plan.provenance if plan else None)
     if prov:
         s6.bullets += [f"출처: {', '.join(prov.sources)}"] + [f"가정: {a}" for a in prov.assumptions]
         s6.bullets.append(f"신뢰도: {prov.confidence} · 분석모델: {prov.model_version}")
         s6.paragraphs.append(prov.disclaimer)
+    for k, label in (("landslide", "사면 취약성"), ("kinematics", "절리 운동학"), ("geoprops", "지반물성 추정")):
+        obj = (ai or {}).get(k)
+        if obj is not None:
+            s6.bullets.append(f"[AI {label}] 모델 {obj.provenance.model_version} · 신뢰도 {obj.provenance.confidence} · "
+                              + "; ".join(obj.provenance.assumptions[:3]))
     s6.tables.append(Table(["구분", "성명", "서명", "일자"], [["작성", "", "", ""], ["검토 (지반기술자)", "", "", ""],
                                                            ["승인 (안전관리자)", "", "", ""]]))
     secs.append(s6)
@@ -125,6 +134,96 @@ def build_report(site: Site, geo: GeologyResult | None, risk: RiskResult | None,
     return Report(title=f"{site.project_name} 지반조사·안전관리계획 (초안)",
                   subtitle="KIGAM 지오빅데이터 오픈플랫폼 연계 지반안전 기본계획", sections=secs,
                   generated_at=utcnow().isoformat(timespec="seconds"))
+
+
+def _fmt(v: Any, nd: int = 2, unit: str = "") -> str:
+    return "-" if v is None else f"{v:.{nd}f}{unit}" if isinstance(v, float) else f"{v}{unit}"
+
+
+def ai_sections(ai: dict) -> list[Section]:
+    """AI 현장판독 결과 (전수조사 즉시 활용 4건: G12·C31·C30·C21) → 보고서 절."""
+    n = 6
+    s = Section(f"{n}. AI 현장판독·지반물성 추정 (1차 프로토타입)")
+    s.paragraphs.append("KIGAM 지오빅데이터 AI 활용사례 전수조사에서 즉시 활용 가능으로 선정한 4개 기법을 적용한 결과이다. "
+                        "학습 가중치 확보 전에는 baseline(규칙·물리모델·반자동) 으로 산출되며, 모든 값은 지반기술자 검토 대상이다.")
+    out = [s]
+    ls = ai.get("landslide")
+    if ls is not None:
+        t = Section(f"{n}.1 사면·산사태 취약성 (G12 Modified U-Net 이식)")
+        t.paragraphs.append(f"모델 **{ls.backend.get('name')}** · DEM {ls.dem_source} · 격자 {ls.grid['cell_m']:g} m "
+                            f"({ls.grid['crs']}) · 강우 {ls.rain_mm_day:g} mm/일 ({ls.rain_source})")
+        t.tables.append(Table(["항목", "대지", "주변 버퍼"], [
+            ["평균 취약성 (0–1)", f"{ls.site_mean:.2f}", f"{ls.buffer_mean:.2f}"],
+            ["최대 취약성", f"{ls.site_max:.2f}", "-"],
+            ["등급 분포 (매우낮음/낮음/보통/높음/매우높음 %)",
+             " / ".join(f"{v:g}" for v in ls.class_share_site.values()), " / ".join(f"{v:g}" for v in ls.class_share_buffer.values())],
+            ["무한사면 최소 안전율 FS", f"{ls.min_fs_site:.2f}", "-"],
+            ["FS < 1.2 면적 비율", f"{ls.share_fs_below_1_2_site:g} %", "-"],
+            ["산사태 이력 대비 AUC", _fmt(ls.validation_auc, 3), "-"],
+        ]))
+        if ls.hotspots:
+            t.tables.append(Table(["순위", "X (TM)", "Y (TM)", "위도", "경도", "취약성", "FS", "경사(°)", "대지 내"], [
+                [h.rank, f"{h.position_internal.x:,.1f}", f"{h.position_internal.y:,.1f}", f"{h.position_wgs84.y:.6f}",
+                 f"{h.position_wgs84.x:.6f}", f"{h.susceptibility:.2f}", f"{h.factor_of_safety:.2f}", f"{h.slope_deg:g}",
+                 "예" if h.in_site else "아니오"] for h in ls.hotspots]))
+            t.bullets.append("취약 지점은 드론 정밀촬영·현장 답사 우선 대상이며, 대지 내 지점은 보링 계획 우선순위에 반영한다.")
+        out.append(t)
+    js, kin = ai.get("joints") or [], ai.get("kinematics")
+    if js or kin:
+        t = Section(f"{n}.2 암반 절리 자동 추출·사면 운동학 (C31 R-DoGAN 이식)")
+        for j in js[-3:]:
+            t.paragraphs.append(f"**{j.label or j.survey_id}** — 모델 {j.backend.get('name')}, 트레이스 {j.trace_count}개, "
+                                f"방향군 {len(j.sets)}개, P21 {_fmt(j.p21_per_m)} m/m², RQD 추정 "
+                                f"{_fmt(j.rqd_priest_hudson, 0)} (Priest–Hudson) / {_fmt(j.rqd_palmstrom, 0)} (Palmström)")
+            t.tables.append(Table(["방향군", "개수", "영상각(°)", "평균 길이(m)", "평균 간격(m)", "주향/선 방향"], [
+                [x.set_id, x.count, f"{x.image_angle_deg:g}", _fmt(x.mean_trace_m), _fmt(x.spacing_m),
+                 (f"주향 {x.strike_deg:g}°" if x.strike_deg is not None else
+                  f"{x.trace_trend_deg:03.0f}/{x.trace_plunge_deg:02.0f}" if x.trace_trend_deg is not None else "-")]
+                for x in j.sets]))
+            if j.overlay_png_b64:
+                t.figures.append((f"{j.label or j.survey_id} 절리 트레이스 (색상=방향군)",
+                                  f'<img alt="절리 추출" src="data:image/png;base64,{j.overlay_png_b64}">'))
+        if kin is not None:
+            t.paragraphs.append(f"사면 {kin.face.dip:g}/{kin.face.dip_dir:03.0f}, 마찰각 {kin.friction_deg:g}° 조건 운동학 판정: "
+                                f"**{', '.join(kin.critical_modes) or '파괴 가능 모드 없음'}** (위험지수 {kin.hazard_index:.2f})")
+            rows = [["평면", x["joint"], "가능" if x["possible"] else "-", x["reason"]] for x in kin.planar]
+            rows += [["쐐기", x["pair"], "가능" if x["possible"] else "-", x["reason"]] for x in kin.wedge]
+            rows += [["전도", x["joint"], "가능" if x["possible"] else "-", x["reason"]] for x in kin.toppling]
+            t.tables.append(Table(["파괴형태", "대상", "판정", "근거"], rows))
+            if kin.smr:
+                t.tables.append(Table(["절리", "지배 형태", "SMR", "등급", "안정성"],
+                                      [[x["joint"], x["mode"], x["SMR"], f"{x['class']} ({x['description']})", x["stability"]]
+                                       for x in kin.smr]))
+            t.figures.append(("평사투영 (하반구 등면적)", kin.stereonet_svg))
+        out.append(t)
+    rocks = [r for r in ai.get("rocks") or [] if r is not None]
+    if rocks:
+        t = Section(f"{n}.3 현장 사진 암석 판별 (C30 YOLO 이식)")
+        t.tables.append(Table(["ID", "판별(상위 1)", "확률", "후보 2·3", "확정", "지질도 대조", "위치 (TM)"], [
+            [r.result_id, r.top["class_ko"], f"{r.top['probability']:.2f}",
+             ", ".join(f"{c['class_ko']} {c['probability']:.2f}" for c in r.candidates[1:]),
+             r.confirmed_label_ko or ("확인 필요" if r.needs_confirmation else "-"),
+             (r.geology_check or {}).get("note", (r.geology_check or {}).get("status", "-")),
+             f"{r.position_internal.x:,.1f}, {r.position_internal.y:,.1f}" if r.position_internal else "-"] for r in rocks]))
+        t.bullets.append(f"모델: {rocks[-1].backend.get('name')} — 확정 라벨은 YOLO 재학습 데이터로 자동 축적된다.")
+        out.append(t)
+    gp = ai.get("geoprops")
+    if gp is not None:
+        t = Section(f"{n}.4 결측 지반물성 추정·지반분류 (C21 이식)")
+        t.paragraphs.append(f"자료: {gp.data_source} · 지배 지반분류 **{gp.governing_site_class or '-'}** (KDS 17 10 00)")
+        t.tables.append(Table(["대상", "측정", "추정", "방법", "공 단위 교차검증"], [
+            [{"n_value": "SPT N", "vs_mps": "Vs (m/s)"}.get(x["target"], x["target"]), x["measured"], x["missing"],
+             x.get("method") or "-",
+             (f"R² {x['cv']['r2']}, RMSE {x['cv']['rmse']} ({x['cv']['boreholes']}공)" if x.get("cv") else x.get("note", "-"))]
+            for x in gp.targets]))
+        t.tables.append(Table(["공번", "X (TM)", "Y (TM)", "Vs30 (m/s)", "기반암 깊이(m)", "토층 Vs", "지반분류", "측정비율"], [
+            [b.boring_id, f"{b.position_internal.x:,.1f}", f"{b.position_internal.y:,.1f}", _fmt(b.vs30, 0),
+             _fmt(b.bedrock_depth_m, 1), _fmt(b.vs_soil, 0), b.site_class or "-", f"{b.measured_ratio:.0%}"]
+            for b in gp.boreholes]))
+        t.bullets += [f"추가 시추 권장: X {r.position_internal.x:,.1f}, Y {r.position_internal.y:,.1f} — {r.reason} "
+                      f"({', '.join(r.tests)})" for r in gp.recommendations]
+        out.append(t)
+    return out
 
 
 # ── 렌더러 ────────────────────────────────────────────────────────
@@ -139,6 +238,7 @@ def to_markdown(r: Report) -> str:
             out += ["| " + " | ".join(str(c).replace("|", "\\|") for c in row) + " |" for row in t.rows]
             out.append("")
         out += [f"- {b}" for b in s.bullets]
+        out += [f"> 그림: {cap} (HTML 보고서 참조)" for cap, _ in s.figures]
         out.append("")
     return "\n".join(out)
 
@@ -162,6 +262,9 @@ def to_html(r: Report) -> str:
             body.append("</tbody></table>")
         if s.bullets:
             body.append("<ul>" + "".join(f"<li>{inline(b)}</li>" for b in s.bullets) + "</ul>")
+        if s.figures:
+            body.append('<div class="figs">' + "".join(f"<figure>{frag}<figcaption>{e(cap)}</figcaption></figure>"
+                                                     for cap, frag in s.figures) + "</div>")
         body.append("</section>")
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(r.title)}</title>
@@ -175,6 +278,9 @@ h2{{font-size:17px;border-left:4px solid var(--accent);padding-left:10px;margin:
 table{{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:13px}}
 th,td{{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}}
 th{{background:#f8fafc;font-weight:600}} ul{{padding-left:20px}} li{{margin:2px 0}}
+.figs{{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0 16px}} figure{{margin:0;flex:1 1 300px;max-width:100%}}
+figure img,figure svg{{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}}
+figcaption{{font-size:12px;color:var(--muted);margin-top:4px}}
 @media print{{body{{background:#fff}} main{{box-shadow:none;margin:0;padding:0}}}}
 @media (max-width:640px){{main{{padding:20px 16px}} table{{display:block;overflow-x:auto}}}}
 </style></head><body><main><header><h1>{e(r.title)}</h1><p>{e(r.subtitle)} · 생성 {e(r.generated_at)}</p></header>
