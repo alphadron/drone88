@@ -25,6 +25,24 @@ class RiskService:
             self.ctx.store.repo("geology").put(site.site_id, cached)
         return cached
 
+    def _ai_factors(self, site_id: str, sources: list[str]) -> dict[str, tuple[float, str]]:
+        """AI 모듈(joints·landslide) 결과를 저장소에서 읽어 리스크 요인으로 변환 (모듈 직접 의존 없음)."""
+        st = self.ctx.store
+        out: dict[str, tuple[float, str]] = {}
+        kin = st.repo("slope_kinematics").get(site_id)
+        if kin is not None:
+            modes = ", ".join(kin.critical_modes) or "파괴 가능 모드 없음"
+            out["kinematics"] = (kin.hazard_index, f"절리 운동학 해석: {modes}")
+            sources.append("AI joints kinematics")
+        ls = st.repo("landslide").get(site_id)
+        if ls is not None:
+            out["landslide"] = (ls.hazard_index, f"사면 취약성 지수 {ls.site_mean:.2f} (대지 평균)")
+            fs = ls.min_fs_site
+            out["landslide_fs"] = (max(0.0, min(1.0, (1.5 - fs) / 0.5)),
+                                   f"강우 {ls.rain_mm_day:g} mm/일 시 무한사면 최소 FS {fs:.2f}")
+            sources.append(f"AI landslide ({ls.backend.get('name')})")
+        return out
+
     async def analyze(self, site: Site, req: RiskRequest) -> RiskResult:
         geo = await self._geology(site)
         rain_level = None
@@ -40,6 +58,7 @@ class RiskService:
             geology=geo.summary if geo else GeologySummary(),
             weathering=[f.weathering_grade for f in (geo.features if geo else []) if f.weathering_grade],
             rain_alert=rain_level,
+            ai=self._ai_factors(site.site_id, sources),
         )
         comps = [SCORERS[t](req, sc) for t in req.analysis_type]
         score = overall(comps)

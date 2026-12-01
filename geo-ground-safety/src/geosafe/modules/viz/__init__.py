@@ -27,7 +27,26 @@ class VizService:
             plan=st.repo("boring_plans").get(site.site_id),
             rain=None,
             wms_url=wms_url,
+            ai=self.ai_layers(site.site_id),
         )
+
+    def ai_layers(self, site_id: str) -> dict:
+        """AI 모듈 결과를 저장소에서 수집 (모듈이 꺼져 있으면 해당 레이어는 생략)."""
+        st = self.ctx.store
+        out: dict = {}
+        if (ls := st.repo("landslide").get(site_id)) is not None:
+            out["landslide"] = ls
+            if self.ctx.has("landslide"):
+                try:
+                    png, bounds = self.ctx.service("landslide").overlay_png(site_id)
+                    out["landslide_png"], out["landslide_bounds"] = png, bounds
+                except LookupError:
+                    pass
+        out["joints"] = st.repo("joint_surveys").get(site_id) or []
+        out["kinematics"] = st.repo("slope_kinematics").get(site_id)
+        out["rocks"] = [st.repo("rock_results").get(r) for r in (st.repo("rockid_site").get(site_id) or [])]
+        out["geoprops"] = st.repo("geoprops").get(site_id)
+        return out
 
 
 class VizModule(FeatureModule):

@@ -20,6 +20,11 @@ DEFAULT_MODULES = (
     "boring",
     "viz",
     "report",
+    # AI 기능 모듈 (KIGAM AI 활용사례 전수조사 즉시 활용 4건)
+    "joints",
+    "landslide",
+    "rockid",
+    "geoprops",
 )
 
 

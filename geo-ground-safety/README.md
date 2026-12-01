@@ -6,11 +6,12 @@
 
 | 항목 | 내용 |
 |---|---|
-| 버전 | 0.1.0 (MVP 뼈대) |
+| 버전 | 0.2.0 (MVP 뼈대 + AI 기능 모듈 4종) |
 | 언어·프레임워크 | Python 3.11+, FastAPI, pyproj, Shapely, folium(Leaflet) |
 | 좌표 원칙 | 모든 입력은 CRS 명시 절대좌표, 분석은 **EPSG:5186**(m), 표출은 **EPSG:4326** |
 | 실행 모드 | API Key가 없으면 mock 공급자로 동작하고, 키를 등록하면 실데이터로 자동 전환 |
-| 테스트 | `pytest` 29건 통과 |
+| AI 모델 | 학습 가중치가 없으면 baseline(규칙·물리모델·반자동)으로 동작하고, `models/` 에 ONNX 를 두면 학습모델로 자동 전환 |
+| 테스트 | `pytest` 47건 통과 (AI 모듈 18건 포함) |
 
 ---
 
@@ -78,9 +79,15 @@ geo-ground-safety/
 │   │   ├── risk/        터파기·절토사면·강우 리스크 엔진 (요인별 가중합, 근거 노출)
 │   │   ├── boring/      보링 계획 생성 (리스크 지점 우선 + 최원점 배치 + 기존 공 재사용)
 │   │   ├── viz/         Leaflet 지반 리스크 맵
-│   │   └── report/      조사·안전관리계획 초안 (Markdown·HTML·GeoJSON)
+│   │   ├── report/      조사·안전관리계획 초안 (Markdown·HTML·GeoJSON)
+│   │   ├── joints/      [AI] 암반 사진 절리선 자동 추출, 방향군·간격·RQD, 평면/쐐기/전도 운동학, SMR, 평사투영 (C31)
+│   │   ├── landslide/   [AI] 산사태·절토사면 취약성 격자 (U-Net/가중지수 + 강우 무한사면 FS, 실시간 재평가) (G12)
+│   │   ├── rockid/      [AI] 현장 사진 암석 판별 (YOLO ONNX / 반자동 + 확정 라벨 학습데이터 축적) (C30)
+│   │   └── geoprops/    [AI] 결측 N값·Vs 추정 (RF 단계 추론), Vs30·KDS 지반분류, 추가 시추 권장 (C21)
+│   ├── ml/              AI 공용: 영상 입출력(EXIF GPS), 절대좌표 래스터, 성능지표(IoU·AUC·R²), 모델 백엔드 탐색
 │   ├── agents/          Agent 인터페이스, LLM 공급자(선택), 오케스트레이터, Agent 4종
 │   └── api/app.py       FastAPI 조립 (create_app 팩토리)
+├── tools/                 U-Net 학습·ONNX 내보내기(train_unet.py), 암석 YOLO 학습 절차(train_rockid_yolo.md)
 ├── examples/demo_site.py  엔드투엔드 시연
 ├── tests/                 단위·API·WebSocket·모듈 토글 테스트
 └── docs/                  설계 문서, 화면 캡처
@@ -134,6 +141,13 @@ pytest -q
 | `/ws/sites/{id}/events` | WS | 실시간 이벤트 스트림 |
 | `/api/v1/agents`, `/api/v1/agents/{name}/run` | GET/POST | Agent 목록과 실행 |
 | `/api/v1/coords/transform` | POST | 좌표 일괄 변환 |
+| `/api/v1/joints/extract` | POST | [AI] 암반 사진 → 절리 트레이스·방향군·간격·P21·RQD·오버레이 (정사영상이면 EPSG:5186 선형) |
+| `/api/v1/joints/kinematics` | POST | [AI] 사면·절리 방향 → 평면/쐐기/전도 판정, SMR, 평사투영 SVG |
+| `/api/v1/joints/plane-fit` | POST | [AI] 드론 점군에서 고른 절리면 점(EPSG:5186+표고) → 경사/경사방향 |
+| `/api/v1/sites/{id}/landslide` | POST/GET | [AI] 사면 취약성 격자·등급 분포·최소 FS·취약 지점(절대좌표), AUC 검증 |
+| `/api/v1/sites/{id}/landslide/overlay.png` | GET | [AI] 취약성 컬러 오버레이 (헤더에 WGS84 범위) |
+| `/api/v1/rockid/classify` · `/feedback` · `/dataset` | POST/GET | [AI] 암석 판별(상위 3 후보·지질도 대조) → 확정 → 학습데이터 축적 |
+| `/api/v1/sites/{id}/geoprops/impute` | POST | [AI] 결측 N값·Vs·φ 추정, 공별 Vs30·지반분류, 추가 시추 권장 위치 |
 
 ---
 
@@ -173,7 +187,8 @@ pytest -q
 
 | Agent | 주기 | 역할 |
 |---|---|---|
-| `site_analysis` | 수동 | 지질 조회, 리스크, 보링계획, 보고서를 순서대로 실행. 비활성 모듈 단계는 `skipped`로 표시 |
+| `site_analysis` | 수동 | 지질 조회, (AI) 사면 취약성·물성 추정, 리스크, 보링계획, 보고서를 순서대로 실행. 비활성 모듈 단계는 `skipped`로 표시 |
+| `geotech_ai` | 수동·현장 업로드 시 | **현장 AI 판독**: 사면 취약성 → 절리 추출·운동학 → 암석 판별 → 결측 물성 → 리스크 재평가, 확인 필요 항목 목록화 |
 | `rain_watch` | 10분 | 전체 대지 강우 경보를 평가하고 ORANGE 이상 대지를 보고 |
 | `market_watch` | 매월 1일 09:00 | 국내외 유사 플랫폼 8곳(국토지반정보, JIS, BGS, USGS, GSJ, GA, OpenGround, HoleBASE) 동향 보고 양식. 웹 조사는 주입형 `fetcher`로 연결 |
 | `rnd_agenda` | 매주 월 09:00 | 플랫폼 상태(mock 사용, 미확정 레이어, 비활성 모듈)를 점검해 주간회의 안건 자동 작성 |
@@ -181,6 +196,28 @@ pytest -q
 LLM은 선택 사항입니다. 기본값은 `NullLLM`(템플릿 기반, 결정론적)이고, `GEOSAFE_LLM_PROVIDER=anthropic`과
 `GEOSAFE_LLM_MODEL`을 지정하면 요약과 초안 작성에 LLM을 씁니다. 새 Agent는 `Agent`를 상속해
 `agents/__init__.py`의 `AGENT_CLASSES`에 추가하면 됩니다.
+
+---
+
+## 7A. AI 기능 모듈 (KIGAM AI 활용사례 전수조사 즉시 활용 4건)
+
+| 화면 | |
+|---|---|
+| ![ai map](docs/images/demo_map_ai.png) | ![ai report](docs/images/demo_report_ai.png) |
+
+지도에는 사면 취약성 오버레이와 취약 지점(▲), 절리 촬영 지점(J), 암석 판별 지점(R), 물성 추정 시추공(회색), 추가 시추 권장(+)이
+표시되고 우측 패널에 'AI 현장판독' 요약이 붙습니다. 보고서에는 6장(6.1~6.4)으로 결과표, 절리 오버레이, 평사투영이 들어갑니다.
+
+| 기능 (원 사례) | 모듈 | 학습 가중치 없을 때 (1차) | 학습모델 전환 | 자체 검증 (합성 데이터) | 원 사례 기준선 |
+|---|---|---|---|---|---|
+| 절리선 자동 추출 (C31 R-DoGAN) | `joints` | Hessian 능선 + DoG + 반복 Hough | `models/joints_seg.onnx` | IoU 0.73, 정밀도 1.00, 재현율 0.98 | IoU 0.453 |
+| 산사태 취약성 (G12 Modified U-Net) | `landslide` | 퍼지 가중지수(AHP 가정) + 무한사면 FS×강우 | `models/landslide_unet.onnx` | 단순 DEM AUC > 0.7 (검증 경로 확인용) | 미공개 |
+| 현장 암석 판별 (C30 YOLOv5) | `rockid` | 설명형 특징 규칙 + 확인 라벨 kNN (반자동) | `models/rockid_yolo.onnx` / `.pt` / Roboflow | 6종 합성 29/30 (실사진 성능 아님) | mAP 0.81 |
+| 결측 지반물성 (C21 S파 추론) | `geoprops` | RandomForest(절대표고 특성) + 경험식 | (같은 모듈, 자료 축적 시 자동) | N값 공 단위 CV R² 0.71 | DT R² 0.98 |
+
+> 합성 데이터 수치는 알고리즘·코드 경로 검증용이며 실제 현장 성능이 아닙니다. 실제 검증은 KIGAM 암반·암석 사진 DOI 데이터셋과
+> 자체 드론·코어 사진으로 하고, 결과는 주간회의 안건(`rnd_agenda`)으로 자동 보고됩니다. 세부 설계·한계·일정은
+> [docs/ai-modules.md](docs/ai-modules.md)를 참고하세요.
 
 ---
 
@@ -210,7 +247,8 @@ MODULE = DroneDemModule()
 
 | 단계 | 내용 |
 |---|---|
-| **v0.1 (현재)** | 모듈 뼈대, mock 기반 엔드투엔드, 규칙 기반 리스크와 보링 계획, 지도와 보고서, Agent 4종 |
+| v0.1 | 모듈 뼈대, mock 기반 엔드투엔드, 규칙 기반 리스크와 보링 계획, 지도와 보고서, Agent 4종 |
+| **v0.2 (현재)** | AI 기능 모듈 4종(절리·산사태·암석·물성), 현장 AI 판독 Agent, 학습모델 자동 전환(ONNX), 강우 실시간 취약성 재평가 |
 | v0.2 | KIGAM 키 연동과 레이어·필드 확정, 기상청 실연동, PostGIS 및 시계열 DB 저장소, 인증(JWT·RBAC) |
 | v0.3 | 드론 정사영상·DEM 모듈(사면경사·집수구역·배수경로), 국토지반정보 시추공 연계, DOCX·PDF 보고서 |
 | v0.4 | 계측 데이터 기반 ML 리스크 모델, 강우 임계 학습, 3D 지반모델과 디지털트윈 연계 |

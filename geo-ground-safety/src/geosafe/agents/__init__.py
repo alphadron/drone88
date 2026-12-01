@@ -12,10 +12,11 @@ from fastapi import APIRouter, HTTPException
 from geosafe.core.registry import PlatformContext
 
 from .base import Agent, AgentResult, AgentTask, make_llm
+from .geotech_ai import GeotechAIAgent
 from .ops_agents import MarketWatchAgent, RainWatchAgent, RnDAgendaAgent
 from .site_analysis import SiteAnalysisAgent
 
-AGENT_CLASSES: list[type[Agent]] = [SiteAnalysisAgent, RainWatchAgent, MarketWatchAgent, RnDAgendaAgent]
+AGENT_CLASSES: list[type[Agent]] = [SiteAnalysisAgent, GeotechAIAgent, RainWatchAgent, MarketWatchAgent, RnDAgendaAgent]
 
 
 class AgentOrchestrator:

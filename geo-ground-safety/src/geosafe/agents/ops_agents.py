@@ -81,6 +81,24 @@ class MarketWatchAgent(Agent):
 
 
 class RnDAgendaAgent(Agent):
+    def _ai_items(self) -> list[str]:
+        """AI 모듈 상태 — 학습 가중치 미배치, 반자동 확인 대기, 학습데이터 누적 현황."""
+        from geosafe.ml.backends import find_weights, model_dir
+
+        items: list[str] = []
+        need = {"joints": ("joints_seg.onnx", "절리선 분할(C31) 학습모델"),
+                "landslide": ("landslide_unet.onnx", "산사태 U-Net(G12) 학습모델"),
+                "rockid": ("rockid_yolo.onnx", "암석 YOLO(C30) 학습모델")}
+        missing = [label for m, (f, label) in need.items() if m in self.ctx.modules and find_weights(f) is None]
+        if missing:
+            items.append(f"AI 학습 가중치 미배치(GEOSAFE_MODEL_DIR={model_dir().name}/): {', '.join(missing)} — 현재 baseline 동작, 학습데이터·일정 논의")
+        if "rockid" in self.ctx.modules:
+            st = self.ctx.service("rockid").dataset_status()
+            pending = sum(1 for r in self.ctx.store.repo("rock_results").list() if r.needs_confirmation)
+            items.append(f"암석 판별 확인 대기 {pending}건 · 확정 라벨 누적 {st['confirmed']}건 (KIGAM 암석 사진 DOI 데이터셋 신청 여부)")
+        return items
+
+
     name = "rnd_agenda"
     title = "R&D 주간회의 안건 Agent"
     description = "플랫폼 상태(미확정 연동, mock 사용, 비활성 모듈 등)를 점검해 주간회의 Agenda 를 자동 작성"
@@ -106,10 +124,11 @@ class RnDAgendaAgent(Agent):
         off = [m for m in DEFAULT_MODULES if m not in self.ctx.modules]
         if off:
             items.append(f"비활성 모듈 검토: {', '.join(off)}")
+        items += self._ai_items()
         items += [
             "리스크 가중치 보정용 현장 보링·계측 데이터 확보 계획",
             "PostGIS·시계열 DB 전환 일정 (현재 in-memory 저장소)",
-            "드론 정사영상·DEM 연계(사면 경사·배수 분석) 모듈 착수 여부",
+            "드론 DSM·정사영상 실데이터 연계 (landslide DEM 입력·joints 정사영상 georef) 시범 현장 선정",
         ]
         md = "\n".join([f"# 주간회의 Agenda ({date.today().isoformat()})", ""] + [f"{i}. {t}" for i, t in enumerate(items, 1)])
         return AgentResult(agent=self.name, ok=True, summary=f"안건 {len(items)}건", outputs={"agenda_markdown": md,

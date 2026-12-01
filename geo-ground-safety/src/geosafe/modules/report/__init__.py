@@ -21,7 +21,14 @@ class ReportService:
     def build(self, site: Site) -> Report:
         st = self.ctx.store
         return build_report(site, st.repo("geology").get(site.site_id), st.repo("risk").get(site.site_id),
-                            st.repo("boring_plans").get(site.site_id))
+                            st.repo("boring_plans").get(site.site_id), ai=self.ai_results(site.site_id))
+
+    def ai_results(self, site_id: str) -> dict:
+        st = self.ctx.store
+        return {"landslide": st.repo("landslide").get(site_id), "kinematics": st.repo("slope_kinematics").get(site_id),
+                "joints": st.repo("joint_surveys").get(site_id) or [],
+                "rocks": [st.repo("rock_results").get(r) for r in (st.repo("rockid_site").get(site_id) or [])],
+                "geoprops": st.repo("geoprops").get(site_id)}
 
 
 class ReportModule(FeatureModule):

@@ -48,6 +48,8 @@ class SiteContext:
     geology: GeologySummary
     weathering: list[str] = field(default_factory=list)
     rain_alert: AlertLevel | None = None
+    #: AI 모듈 결과 (선택): name -> (0..1 위험값, 근거 문구). 예: kinematics, landslide, landslide_fs
+    ai: dict[str, tuple[float, str]] = field(default_factory=dict)
 
 
 class Scorer(Protocol):
@@ -110,6 +112,12 @@ def score_cut_slope(req: RiskRequest, sc: SiteContext) -> RiskComponent:
         "weak_geology": (0.15, _weak_geology(sc), "풍화암·풍화토 분포"),
         "drainage": (0.15, 1.0 if gw <= cs.height_m else 0.4, "상부 유입수·지하수 영향 취약"),
     }
+    if "kinematics" in sc.ai:  # 절리 운동학 해석 결과가 있으면 불연속면 요인을 실측 기반으로 대체
+        v, txt = sc.ai["kinematics"]
+        factors["discontinuity"] = (0.25, max(v, factors["discontinuity"][1] * 0.5), txt)
+    if "landslide" in sc.ai:
+        v, txt = sc.ai["landslide"]
+        factors["susceptibility"] = (0.15, v, txt)
     actions = ["사면 배수로·집수정 설치 검토", "절토사면 비닐보양·식생 검토", "강우 중 출입통제 기준 설정",
                "사면 변위·지하수위 계측"]
     h_ratio = float(cs.slope_ratio.split(":")[1])
@@ -135,6 +143,9 @@ def score_rainfall(req: RiskRequest, sc: SiteContext) -> RiskComponent:
         "open_excavation": (0.10, clamp(c.excavation_depth_m / 10.0), "개착 굴착면 노출"),
         "drainage_unknown": (0.10, 1.0, "배수로 용량 미확정"),
     }
+    if "landslide_fs" in sc.ai:
+        v, txt = sc.ai["landslide_fs"]
+        factors["infiltration_fs"] = (0.15, v, txt)
     actions = ["배수로·집수정 용량 검토", "강우 강도별 작업중지 기준 설정", "강우 후 지반·가설구조물 점검"]
     return _component("RAINFALL_TRIGGERED_FAILURE", factors, actions)
 
