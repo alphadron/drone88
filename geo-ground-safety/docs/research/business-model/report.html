@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지오빅데이터 연동기업 사업모델 조사</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--paper:#fff;--ink:#1c2430;--sub:#5b6573;--line:#e3e6eb;--brand:#1f5f8b;--brand2:#2f8f6f;--warn:#b5651d;--soft:#eef4f8;--soft2:#eef7f2;--soft3:#fbf3ea}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11151a;--paper:#171c22;--ink:#e6e9ee;--sub:#9aa4b2;--line:#2a313a;--brand:#6fb0dc;--brand2:#6cc6a3;--warn:#e0a060;--soft:#1b2630;--soft2:#1a2924;--soft3:#2a221a}}
+:root[data-theme="dark"]{--bg:#11151a;--paper:#171c22;--ink:#e6e9ee;--sub:#9aa4b2;--line:#2a313a;--brand:#6fb0dc;--brand2:#6cc6a3;--warn:#e0a060;--soft:#1b2630;--soft2:#1a2924;--soft3:#2a221a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 16px 64px}
+header.cover{background:linear-gradient(135deg,#123b57,#1f5f8b 60%,#2f8f6f);color:#fff;border-radius:16px;padding:36px 32px;margin-bottom:24px}
+.cover .tag{font-size:12px;letter-spacing:.12em;opacity:.85}
+.cover h1{margin:8px 0 6px;font-size:28px;line-height:1.35}
+.cover p{margin:0;opacity:.9}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:13px;opacity:.9}
+section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin:18px 0}
+h2{font-size:20px;margin:0 0 14px;color:var(--brand);display:flex;gap:10px;align-items:baseline}
+h2 .no{font-size:13px;color:var(--sub);font-weight:500}
+h3{font-size:16px;margin:22px 0 8px}
+p{margin:8px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.kpi{background:var(--soft);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:24px;color:var(--brand)}
+.kpi span{font-size:13px;color:var(--sub)}
+.callout{border-left:4px solid var(--brand2);background:var(--soft2);padding:12px 16px;border-radius:8px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--soft3)}
+ol.key li,ul li{margin:6px 0}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+td.num{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--brand);margin:1px 2px 1px 0;white-space:nowrap}
+.pill.g{background:var(--soft2);color:var(--brand2)}
+.pill.o{background:var(--soft3);color:var(--warn)}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13.5px}
+.bar .lbl{width:220px;flex:none}
+.bar .trk{flex:1;background:var(--soft);border-radius:6px;height:16px;overflow:hidden}
+.bar .fill{height:100%;background:var(--brand)}
+.bar .v{width:70px;text-align:right;color:var(--sub)}
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.step{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;background:var(--paper)}
+.step b{display:block;color:var(--brand);font-size:12px;margin-bottom:4px}
+.step.us{border-color:var(--brand2);background:var(--soft2)}
+small,.src{color:var(--sub);font-size:12.5px}
+.src a{color:var(--brand);word-break:break-all}
+footer{color:var(--sub);font-size:12px;text-align:center;margin-top:24px}
+@media (max-width:720px){.ladder{grid-template-columns:1fr 1fr}.bar .lbl{width:130px}section{padding:20px 16px}.cover h1{font-size:22px}}
+@media print{body{background:#fff}section{break-inside:avoid;border-color:#ccc}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover">
+  <div class="tag">GEOSAFE · 사업화 조사 보고서</div>
+  <h1>지오빅데이터 오픈플랫폼 연동 기업의<br>사업모델 조사·분석과 시사점</h1>
+  <p>지질도 데이터를 “제공만” 하는가, 그 위에 다른 사업을 얹는가 — 국내 실태와 해외 유사 사례 비교</p>
+  <div class="meta"><span>작성일 2026-12-01 (드론 사례 보완판)</span><span>대상 플랫폼: data.kigam.re.kr</span><span>용도: 지반안전 기본계획 플랫폼 사업화 전략</span></div>
+</header>
+
+<section>
+  <h2><span class="no">00</span>핵심 결론</h2>
+  <div class="kpis">
+    <div class="kpi"><b>무료</b><span>지오빅데이터 데이터·오픈API 이용료 (데이터 자체로는 차별화 불가)</span></div>
+    <div class="kpi"><b>763건</b><span>활용지원 게시판 전수 분석 (2021.1~2026.9, 총 804건 중 수집분)</span></div>
+    <div class="kpi"><b>63%</b><span>요청 중 육상 지질도(수치지질도·도폭) 비중 — 수요의 중심</span></div>
+    <div class="kpi"><b>0곳</b><span>공개자료로 확인된 “KIGAM 지질도 재판매 전문” 민간기업</span></div>
+  </div>
+  <ol class="key">
+    <li><b>지질도를 “파는” 기업은 사실상 없습니다.</b> 지오빅데이터 오픈플랫폼은 데이터셋 3,012건, 주제도 118건, 문헌 133,674건을 무료로 개방하고 WMS 오픈API(IP 등록제)를 제공합니다. 원천 데이터가 공짜이므로 단순 데이터 재판매로는 수익이 나지 않으며, 공개 자료(언론·KIGAM 보도·기업 홈페이지)에서 KIGAM과 데이터 재판매·연계 계약을 맺은 민간기업 명단은 확인되지 않았습니다. KIGAM 협력기업 39곳·OK Lab 51개는 이름이 공개되지 않았습니다.</li>
+    <li><b>실제 연동 사용자는 “보고서·용역 회사”입니다.</b> 게시판의 API·WMS 신청 목적을 보면 환경영향평가 지형·지질 항목 작성, 토목·상하수 설계 검토, 사면 안전진단 보고서, 해상풍력 입지 컨설팅, 지하수 사업, 매장문화재 조사, 지반침하 예측 AI 학습 등입니다. 지질도는 용역비 안에 녹아 있는 “무상 입력재”이고, 돈은 분석·보고서·현장조사에서 법니다.</li>
+    <li><b>국내 지반 디지털 기업은 시추 디지털화·3D 모델링에 머물러 있습니다.</b> 모자(MOJA, 2026.8 출시), 삼안 GAIA(스마트건설 R&D), 인텔리지오(3D 지반모델링·헬기시추)는 각각 일부 구간만 다루며, “지질도 기반 사전 분석 → 시추계획 → 드론 시준 → 코어 AI → 3D → 보고서”의 엔드투엔드는 공백입니다.</li>
+    <li><b>해외는 같은 공공데이터 위에 5가지 수익모델이 공존합니다.</b> 데이터 라이선스(BGS GeoSure £0.91/km²), 소비자용 부동산 리포트(영국 £9.99~£62+VAT), 법정 고지 연계(프랑스 ERP), 엔지니어링 SaaS(Bentley/Seequent OpenGround, 구현비 £7,925~), 코어 AI(Datarock), 그리고 일본 地盤ネット처럼 <b>무료 지도로 고객을 모으고 유료 지반해석·보증으로 수익</b>을 내는 모델입니다.</li>
+    <li><b>시사점:</b> 우리 플랫폼은 “무료 주소검색 지질·지반 리스크 지도(유입) → 자동 지질분석 보고서(건당) → 엔지니어링 SaaS(구독) → 현장 패키지(드론·코어 AI) → 보험·보증·금융 API”의 계단형 수익구조가 가장 유리합니다. 차별점은 국내에 없는 <b>현장 데이터 루프(드론 시준·코어 AI)</b>와 <b>절대좌표 기반 실시간 처리</b>입니다.</li>
+    <li><b>드론 보완:</b> 보유 장비(M300 RTK + P1)만으로 암반사면 절리 자동분석(D1)과 시추 위치 드론 시준(D2)을 즉시 상품화할 수 있습니다. 같은 장비 조합으로 고사면 절리를 수작업보다 많이 찾아낸 연구(경사 평균 오차 2.67°)가 있고, 시추 시준은 국내외 상용 사례가 없는 공백입니다. LiDAR·열화상·자력·GPR은 임대·제휴로 단계 확장합니다.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="no">01</span>조사 범위와 방법</h2>
+  <ul>
+    <li><b>1차 자료:</b> 지오빅데이터 오픈플랫폼 “데이터 활용지원” 게시판 목록 763건과 API·지반 관련 68건 본문 열람(신청자는 플랫폼에서 이미 마스킹됨, 본 보고서도 개인 식별 정보 미기재), 플랫폼 소개·이용약관 페이지.</li>
+    <li><b>2차 자료:</b> 국내 언론(헬로디디, 아시아경제, 서울경제, 헤럴드경제, 에너지신문, 엔지니어링데일리, 머니투데이 재게재), 기업·기관 공개 페이지, 해외 기관·기업 페이지(BGS, Seequent/Bentley, UK G-Cloud, Imdex, 일본 내각관방, 프랑스 service-public).</li>
+    <li><b>중복 제외:</b> 기존 「KIGAM AI 활용사례 전수조사 보고서」와 BGS GeoReports(£730~, 20영업일) 분석 내용은 다시 다루지 않았습니다.</li>
+    <li><b>한계:</b> 민간 기업 간 계약·매출은 비공개가 많아 공개 자료로 확인된 사실만 적었고, 추정은 “추정”으로 표시했습니다. 제안 가격은 벤치마크에서 도출한 <b>가설</b>입니다.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">02</span>지오빅데이터 오픈플랫폼의 제공 구조</h2>
+  <div class="tbl"><table>
+    <tr><th>항목</th><th>내용</th><th>사업화 관점 의미</th></tr>
+    <tr><td>보유 데이터</td><td>데이터셋 3,012건, 지질자원주제도 118건, 보고서·논문 133,674건</td><td>원천 데이터는 충분하나 “해석”은 제공하지 않음</td></tr>
+    <tr><td>이용 조건</td><td>회원가입 후 무료 다운로드, 데이터셋별 기탁자 라이선스, DOI·IGSN 부여</td><td>상업 활용 시 데이터셋별 라이선스 서면 확인 필요</td></tr>
+    <tr><td>오픈API</td><td>지질주제도 WMS(연속지질도·5만·25만·해저지질 등), 인증키 + 사용 IP 등록제</td><td>서버 연동 가능(운영 서버 고정 IP로 연동한 사례 존재). WFS(벡터 속성) 요청이 반복되나 제공 제한적</td></tr>
+    <tr><td>가시화 서비스</td><td>2D/3D 주제도 중첩, 주소 검색, 사이트 내 GPT 검색창</td><td>KIGAM 스스로 “보기·검색”까지는 무료 제공 → 우리는 판단·보고서로 차별화해야 함</td></tr>
+    <tr><td>운영 예산</td><td>연 26억 원 이상(’20~’24), 정제·구축 약 2억, 운영 약 2억</td><td>공공이 데이터 품질을 책임지는 구조 → 민간은 그 위 부가가치에 집중</td></tr>
+    <tr><td>최근 동향</td><td>1:5만 국가기본지질도 357도엽 완간(2026.9), 경계정합형 지질도·3D 지질정보체계 추진, 4개 학회 데이터 MOU(2026.10)</td><td>향후 3D 지질정보가 공개되면 2D 지질도만 쓰는 서비스는 빠르게 범용화</td></tr>
+  </table></div>
+  <p class="callout warn"><b>주의:</b> 1:5만 지질도는 지도상 1cm가 500m입니다. 필지 단위 지반 상태를 말해 주지 않으므로, 지질도만으로 만든 “필지 지반 판정”은 신뢰성 문제가 생깁니다. 시추·현장 데이터 결합이 필수입니다.</p>
+</section>
+
+<section>
+  <h2><span class="no">03</span>국내 실수요 분석: 활용지원 게시판 763건</h2>
+  <h3>요청 유형 분포</h3>
+  <div class="bar"><span class="lbl">육상 지질도(수치지질도 SHP·도폭)</span><span class="trk"><span class="fill" style="width:100%"></span></span><span class="v">480 (63%)</span></div>
+  <div class="bar"><span class="lbl">기타(보고서 원문·영상 등)</span><span class="trk"><span class="fill" style="width:24%"></span></span><span class="v">115 (15%)</span></div>
+  <div class="bar"><span class="lbl">해저지질·탄성파</span><span class="trk"><span class="fill" style="width:10.4%"></span></span><span class="v">50 (7%)</span></div>
+  <div class="bar"><span class="lbl">API·WMS·QGIS 연동</span><span class="trk"><span class="fill" style="width:6.7%"></span></span><span class="v">32 (4%)</span></div>
+  <div class="bar"><span class="lbl">지반·시추·암반·지하수</span><span class="trk"><span class="fill" style="width:6.7%"></span></span><span class="v">32 (4%)</span></div>
+  <div class="bar"><span class="lbl">광물·지화학·자원</span><span class="trk"><span class="fill" style="width:6%"></span></span><span class="v">29 (4%)</span></div>
+  <div class="bar"><span class="lbl">지구물리·지진·지열</span><span class="trk"><span class="fill" style="width:5.2%"></span></span><span class="v">25 (3%)</span></div>
+  <p class="src">연도별 건수: 2021년 87 · 2022년 129 · 2023년 168 · 2024년 120 · 2025년 163 · 2026년(9월까지) 96. 제목 키워드 기준 1차 분류.</p>
+
+  <h3>API·현장 관련 요청의 실제 목적 (본문 확인)</h3>
+  <div class="tbl"><table>
+    <tr><th>수요 집단</th><th>확인된 목적</th><th>시기</th><th>추정 사업 형태</th></tr>
+    <tr><td>환경영향평가 대행</td><td>평가서의 지형·지질 및 지역개황 항목 작성(WMS·연속지질도 키 신청, 최소 4건)</td><td>2022~2026</td><td>용역비 내 데이터 내재화</td></tr>
+    <tr><td>토목·상하수·건축 설계</td><td>토목/상하수 설계 검토용 QGIS 연동, 공장 건축 설계, 신축 대지 조성 지반 확인</td><td>2023~2026</td><td>설계 용역</td></tr>
+    <tr><td>공사비 산정</td><td>수도 인입 공사비 산정에 암반 분포 비율 필요(암반 유무로 굴착비가 크게 달라짐)</td><td>2023</td><td>적산·시공</td></tr>
+    <tr><td>안전진단</td><td>QGIS로 지질도를 불러와 사면 안전진단 보고서 작성</td><td>2022</td><td>진단 용역</td></tr>
+    <tr><td>해상풍력</td><td>입지 컨설팅용 시추주상도·실내시험 결과, 해저 지반 주상도</td><td>2022, 2025</td><td>입지 컨설팅</td></tr>
+    <tr><td>지하수·고고학</td><td>지하수 지질 사업용 QGIS 스타일, 제철유적 분포 예측 모델링, 유적 발굴 보고서</td><td>2021~2025</td><td>조사 용역·연구</td></tr>
+    <tr><td>지반침하 AI</td><td>MARTHOS 프로젝트의 지반침하 위험 예측 AI 학습용 사례·계측 데이터</td><td>2025</td><td>AI 솔루션 개발</td></tr>
+    <tr><td>운영 서버 연동</td><td>운영 서버 고정 공인 IP로 OpenAPI 등록 후 지질주제도·해저지질 WMS 호출(오류 문의)</td><td>2026.9</td><td>웹서비스에 실시간 연동(서비스명 비공개)</td></tr>
+    <tr><td>토지 소유자·개인</td><td>“땅 소유자로서” 필지 지질 문의, 서울 자치구별 RQD 요청</td><td>2025</td><td>B2C 잠재 수요</td></tr>
+  </table></div>
+  <div class="callout"><b>해석:</b> 연동의 대부분은 “보고서에 지질도를 넣기 위한” 작업입니다. 같은 일을 매번 사람이 QGIS로 반복하고 있으므로, <b>주소·좌표만 넣으면 지질·지반 섹션이 자동 작성되는 서비스</b>는 즉시 시간 절감 가치가 있습니다. 또한 필지 단위·RQD·SPT·암반 비율처럼 플랫폼이 답하지 못하는 질문이 꾸준히 들어온다는 점은 우리 시추·코어 데이터 결합 상품의 근거가 됩니다.</div>
+</section>
+
+<section>
+  <h2><span class="no">04</span>국내 관련 기업·서비스 분석</h2>
+  <div class="tbl"><table>
+    <tr><th>기업·서비스</th><th>주요 내용</th><th>KIGAM 데이터 연계</th><th>사업 아이템 유형</th></tr>
+    <tr><td><b>(주)모자 — MOJA</b></td><td>AI 기반 건설운용·지반정보 분석 플랫폼, 2026.8.25 정식 출시. 1단계 시추조사 디지털화·AI 지반 데이터 학습, 2027년까지 지반조사 업체 5,000곳 회원사 목표, 이후 보링그라우팅 확장, 2035년 동남아·유럽 진출(K-Smart Construction 패키지)</td><td>공개 자료상 확인 안 됨</td><td><span class="pill">플랫폼</span><span class="pill">회원제</span><span class="pill g">AI</span><span class="pill o">해외수출</span></td></tr>
+    <tr><td><b>삼안 — GAIA</b></td><td>스마트건설 기술개발사업(약 6년, 1,960억 원) 성과인 웹기반 시추조사 성과 디지털 관리 시스템. 사무실에서 시추계획 수립 → 현장 전달 → IoT 자동계측 → 시추주상도 실시간 작성. 2023.10 김포파주고속도로 현장 시연(한국도로공사·스마트건설사업단)</td><td>공개 자료상 확인 안 됨</td><td><span class="pill">엔지니어링</span><span class="pill">현장 디지털화</span><span class="pill g">IoT</span></td></tr>
+    <tr><td><b>(주)인텔리지오</b></td><td>2002년 설립, 매출 500억 원 이상, 570m급 산악 헬기 시추, 2D/3D 지반 모델링 SW(원전 부지·방폐장 검토), 방사형 집수정 IoT 통합관리(유지관리비 약 30% 절감 주장), 강변여과·샌드댐 ODA</td><td>공개 자료상 확인 안 됨</td><td><span class="pill">현장조사</span><span class="pill g">3D 모델링</span><span class="pill">기술이전</span></td></tr>
+    <tr><td><b>환경영향평가·설계 엔지니어링사(다수, 익명)</b></td><td>WMS·QGIS로 지질도를 받아 평가서·설계 보고서 도면 작성</td><td>직접 연동(게시판 확인)</td><td><span class="pill">용역 보고서</span></td></tr>
+    <tr><td><b>공공 재배포 채널</b></td><td>KEI 환경영향평가정보지원시스템(EIASS) 지형지질정보 OpenAPI, 국토부 지하안전정보시스템(JIS) 지반침하 위험지도 공개(2025.6~), 국토지반정보 포털(시추 DB)</td><td>일부 지질도 재가공·병행</td><td><span class="pill o">무료 경쟁재</span></td></tr>
+    <tr><td><b>프롭테크(부동산플래닛 등)</b></td><td>실거래가·AI 추정가·입지 분석 중심. 확인 범위에서 지질·지반 리스크 레이어는 제공하지 않음</td><td>없음(확인 범위)</td><td><span class="pill">부동산</span><span class="pill o">공백 시장</span></td></tr>
+  </table></div>
+  <p class="callout warn"><b>정리:</b> “지오빅데이터와 연동해 지질도를 제공하는 기업”이라는 표현에 딱 맞는 회사는 공개 자료로 특정되지 않습니다. 실제로는 (1) 용역 보고서에 내재화하는 엔지니어링사, (2) 시추 디지털화·3D에 집중하는 지반 테크 기업, (3) 무료 공공 재배포 채널로 나뉩니다. 특정 기업명을 들으셨다면 알려 주시면 해당 기업을 추가로 정밀 분석하겠습니다.</p>
+</section>
+
+<section>
+  <h2><span class="no">05</span>해외 유사 사례 비교</h2>
+  <div class="tbl"><table>
+    <tr><th>국가·사업자</th><th>원천 데이터</th><th>상품</th><th>고객</th><th>가격·과금</th><th>수익모델</th></tr>
+    <tr><td>영국 BGS GeoSure</td><td>BGS 1:5만 지반위험(수축팽창 점토·산사태·용해성 암석 등 6종)</td><td>GIS 폴리곤 데이터 라이선스, 보험·대출기관용 지수</td><td>보험, 재생에너지, 건설, 공공</td><td class="num">£0.91/km²(6종 전체), 테마별 £0.06~0.35/km²</td><td>데이터 라이선스(리셀러 경유)</td></tr>
+    <tr><td>영국 HouseCheckup 등</td><td>정부 공개데이터(OGL) 65+ 출처</td><td>주택 매수자용 주소 리포트</td><td>개인</td><td class="num">£9.99 / £24.99 건당, 24시간 이내</td><td>B2C 건당 결제</td></tr>
+    <tr><td>영국 Landmark·Groundsure 계열</td><td>BGS 등 공공 + 자체 가공</td><td>부동산 거래용 환경·지반 검색 보고서</td><td>변호사(conveyancer), 금융</td><td class="num">£62+VAT~ (공개가)</td><td>거래 절차에 내장된 B2B2C</td></tr>
+    <tr><td>프랑스 Géorisques·ERP</td><td>BRGM·정부 위험 데이터(Etalab 2.0)</td><td>매매·임대 시 법정 “위험·오염 고지서(ERP)”, 6개월 유효</td><td>매도인·임대인·중개</td><td>정부 서비스 무료, 민간 진단사 대행 유료</td><td>규제가 만든 의무 수요</td></tr>
+    <tr><td>일본 地盤ネット</td><td>자체 지반해석 + 지질도·액상화·고지도 등 공공 지도</td><td>무료 “地盤安心マップ”(2014~), 주택 지반조사·재감정, 최대 20년 5,000만円 보증</td><td>주택회사, 소비자</td><td>지도 무료 / 해석·보증 유료(금액 비공개)</td><td><b>무료 지도 유입 → 유료 해석·보증</b></td></tr>
+    <tr><td>Bentley·Seequent</td><td>고객 자체 시추·시험 데이터</td><td>OpenGround(클라우드 지반 데이터 관리, 모바일 수집), Leapfrog(3D 지질 모델)</td><td>엔지니어링사, 도로청, 광산</td><td class="num">구현 서비스 최소 £7,925(VAT 별도); 좌석·사용량·일 단위 구독</td><td>엔터프라이즈 SaaS</td></tr>
+    <tr><td>호주 Datarock(Imdex)</td><td>시추 코어·칩 사진</td><td>AI 코어 로깅 자동화, 과거 코어 사진 디지털화</td><td>구리·금 광산사</td><td>비공개(문의)</td><td>AI SaaS·분석 서비스</td></tr>
+  </table></div>
+  <p class="src">참고: 미국 USGS 데이터는 퍼블릭 도메인이라 보험·부동산 위험평가 기업들이 자체 모델에 흡수해 쓰는 구조가 일반적입니다(개별 가격은 이번 조사에서 확인하지 않음). BGS GeoReports는 기존 분석과 중복되어 제외했습니다.</p>
+
+  <h3>단순 데이터 제공 ↔ 부가가치 사다리</h3>
+  <div class="ladder">
+    <div class="step"><b>1 데이터</b>원천 지질도 다운로드·API (KIGAM, 무료)</div>
+    <div class="step"><b>2 가공 데이터</b>지반위험 지수·라이선스 (BGS GeoSure)</div>
+    <div class="step"><b>3 리포트</b>주소 기반 자동 보고서 (HouseCheckup, Landmark)</div>
+    <div class="step"><b>4 워크플로 SaaS</b>조사·시추 데이터 관리 (OpenGround, MOJA, GAIA)</div>
+    <div class="step us"><b>5 판단+현장+보증</b>해석·현장조사·보증 (地盤ネット) ← 우리 목표</div>
+  </div>
+  <p>해외 사례에서 수익은 단계가 올라갈수록 커지며, 1단계(데이터 자체)로 돈을 버는 민간 사업자는 없습니다. 국내는 1단계(KIGAM)와 4단계 일부(MOJA·GAIA)만 존재하고 2·3·5단계가 비어 있습니다.</p>
+</section>
+
+<section>
+  <h2><span class="no">06</span>드론 기반 지질·지반조사 사례와 적용성 (보완)</h2>
+  <p>보유 장비 <b>DJI M300 RTK + Zenmuse P1(45MP) + Pilot 2</b>를 기준으로, 지금 바로 할 수 있는 것과 센서를 추가해야 하는 것을 나눴습니다.</p>
+  <div class="tbl"><table>
+    <tr><th>기법</th><th>장비 (보유 여부)</th><th>지질·지반 산출물</th><th>확인된 사례·성능</th><th>국내 적용 시 유의점</th></tr>
+    <tr><td><b>고해상 사진측량(SfM)</b></td><td>M300 RTK + P1 <span class="pill g">보유</span></td><td>정사영상, DSM, 3D 메시. 불연속면 방향·경사·간격, 평사투영, 한계평형 안정성</td><td>중국과학원 연구진 2023: <b>M300 RTK + P1</b>로 높이 176m 철광산 고사면 분석. 경사방향 평균 오차 4.33°, 경사 2.67°, 불연속면 36개 추출(수작업 30개), 안전율 1.12. P1 시험: 80m 고도 GSD 1.18cm, GCP 없이 수평 약 7mm·수직 약 3mm(Heliguy 2021)</td><td>국내 특허 KR101891087B1(거창화강석연구센터·세진이엔시, 2018 등록) 존재. 동일 절차 상용화 전 회피 설계 검토 필요</td></tr>
+    <tr><td><b>LiDAR</b></td><td>Zenmuse L1/L2 <span class="pill o">추가</span></td><td>식생 하부 지표(DTM), 산사태 경계·낙석원, 단층 선구조</td><td>Terra Drone(일본) 정확도 5~10cm 장비로 누적 약 3,000건 측정. 국내 씨엘파트너는 건설 토공 중심</td><td>산지 비율이 높은 국내 급경사지에 특히 유효</td></tr>
+    <tr><td><b>열화상</b></td><td>H20T/H30T <span class="pill o">추가</span></td><td>용출수·누수 위치, 사면 함수 이상, 절리 틈 온도 차</td><td>KIGAM이 지질조사용 드론 센서로 소개. 엔젤스윙 야간 열화상 순찰(지반 특화 아님)</td><td>정량 해석보다 보조 증거로 사용</td></tr>
+    <tr><td><b>드론 자력 탐사</b></td><td>MagDrone·QuSpin 등(M300 호환) <span class="pill o">임대·제휴</span></td><td>단층대·관입암·광체, 매설 금속물</td><td>SPH Engineering 소개 철광석 탐사 사례(고도 60m, 측선 50m, 시추로 새 광체 확인). 지상 대비 약 45% 빠르고 탐지력은 비슷</td><td>도심은 철 구조물 잡음이 커서 외곽·광산·단층 확인에 적합</td></tr>
+    <tr><td><b>드론 GPR</b></td><td>Zond Aero(M300 호환) <span class="pill o">임대·제휴</span></td><td>기반암 심도, 복토 두께, 공동·싱크홀, 옹벽 근입 깊이</td><td>건조·저전도 토양 기준 300MHz 2~4m, 100MHz 7~10m. 시추 없이 옹벽 근입 3.6m 확인 사례(M300, 2023)</td><td><b>젖은 점토·염분 토양에서는 투과 깊이가 거의 0</b>. 해안·점토 지반은 ERT·시추 병행 필수</td></tr>
+    <tr><td><b>드론 SAR</b></td><td>개발 단계</td><td>사면·지반 mm 단위 변위</td><td>루미르 + KIGAM + 항공대, 행안부 급경사지 실시간 감시 과제(2025)</td><td>상용화 전. 협력·데이터 연계 대상</td></tr>
+    <tr><td><b>터널 막장 자율 촬영 + AI</b></td><td>실내 자율 드론</td><td>굴착면 지질 기록, 암반 등급 보조</td><td>일본 Toda Construction: 막장 점검 2시간 → 17분(2025)</td><td>대절토·터파기 굴착면 기록에 응용 가능</td></tr>
+    <tr><td><b>시추 위치 드론 시준</b></td><td>M300 RTK + Pilot 2 <span class="pill g">보유</span></td><td>계획좌표 현장 표시, 실제 시추 좌표(as-drilled) 기록, 착공 전후 사진</td><td>공개된 상용 서비스 사례를 찾지 못함. 삼안 GAIA도 사무실 시추계획·현장 전달까지</td><td><b>국내외 공백 = 우리 차별점</b></td></tr>
+  </table></div>
+
+  <h3>국내 드론 지질·지반 관련 플레이어</h3>
+  <div class="tbl"><table>
+    <tr><th>기관·기업</th><th>내용</th><th>사업 형태</th></tr>
+    <tr><td>KIGAM</td><td>지질조사·광물탐사용 드론 플랫폼, 독도드론플랫폼, 드론 지질유산 3D 기록화 기술이전(2025)</td><td>공공 R&D·기술이전</td></tr>
+    <tr><td>(주)비젼테크</td><td>RTK/PPK 드론 사진측량(GSD 1~3cm, 위치 ±2~5cm 주장), 재해 유실토량, 사면관리. 3GSM ShapeMetriX(암반 불연속면 매핑) 국내 공급</td><td>측량 용역 + SW 판매</td></tr>
+    <tr><td>씨엘파트너(주)</td><td>입찰 전 현장조사·지형도, 드론 LiDAR, 토공량, 자동관제 CL.Live, 측량 플랫폼 CL.Cloud(용역 연계 무료 제공)</td><td>용역 + 플랫폼 번들</td></tr>
+    <tr><td>엔젤스윙·메이사</td><td>건설 현장 디지털트윈·드론 데이터 SaaS, 재난 수색 AI</td><td>SaaS (지질 특화 아님)</td></tr>
+    <tr><td>루미르</td><td>위성·드론 SAR 지반 변위 감시(KIGAM 공동)</td><td>위성 데이터 + 정부 과제</td></tr>
+    <tr><td>세진이엔시 등</td><td>드론 암반사면 안정성 평가 특허 보유, 후속 특허 다수 인용</td><td>안전진단 용역</td></tr>
+  </table></div>
+  <div class="callout"><b>해석:</b> 국내 드론 기업은 대부분 “측량·토공량·건설 디지털트윈”에 있고, 지질 해석(절리·암상·지반 리스크)까지 하는 곳은 소수입니다. 지질도 기반 사전 분석과 드론 현장 데이터를 한 보고서로 묶는 회사는 확인되지 않았습니다.</div>
+</section>
+
+<section>
+  <h2><span class="no">07</span>우리 플랫폼 사업화 방안</h2>
+  <h3>상품·고객·가격 구조 (가격은 벤치마크 기반 가설)</h3>
+  <div class="tbl"><table>
+    <tr><th>단계</th><th>상품</th><th>목표 고객</th><th>제안 과금</th><th>근거 벤치마크</th></tr>
+    <tr><td>유입</td><td>주소·좌표 검색 지질·지반 리스크 지도(지질도+단층+지반침하+액상화 중첩)</td><td>토지 소유자, 건축주, 중개사</td><td>무료</td><td>地盤ネット 무료 지도, KIGAM 가시화</td></tr>
+    <tr><td>건당</td><td>자동 지질분석 보고서(즉시 발급, PDF, 절대좌표 표기)</td><td>소규모 건축주, 중개·감정, 개인</td><td class="num">2만~10만 원/건</td><td>영국 소비자 리포트 £9.99~£24.99</td></tr>
+    <tr><td>건당(전문)</td><td>전문가 검토 지질·지반 보고서 + 시추계획(공 위치·심도·수량)</td><td>설계사, 시공사, 개발사업자</td><td class="num">30만~150만 원/현장</td><td>Landmark £62+VAT~, BGS GeoReports £730~</td></tr>
+    <tr><td>구독</td><td>엔지니어링 SaaS: 환경영향평가 지형·지질 장 자동작성, QGIS/CAD 내보내기, 보고서 템플릿</td><td>환경영향평가 대행사, 설계·안전진단사</td><td class="num">월 30만~150만 원/좌석</td><td>OpenGround·Leapfrog 좌석 구독</td></tr>
+    <tr><td>현장</td><td>드론 시준(계획좌표 현장 표시) + 코어 촬영 AI 주상도 + 3D 지반 모델</td><td>지반조사 업체, 시공사, 공공 발주처</td><td class="num">현장·공(孔)당 과금 또는 연간 계약</td><td>Datarock(코어 AI), GAIA(현장 디지털화)</td></tr>
+    <tr><td>API</td><td>좌표당 지반 리스크 점수 API</td><td>보험사, 금융(담보 평가), 프롭테크</td><td class="num">호출당 과금 + 연 최소약정</td><td>BGS GeoSure 라이선스, 프랑스 ERP</td></tr>
+    <tr><td>공공</td><td>지자체 굴착공사 인허가 사전검토·지하안전 대시보드</td><td>지자체, 공기업</td><td class="num">연간 라이선스</td><td>국토부 JIS 공개 확대 흐름</td></tr>
+  </table></div>
+
+  <h3>드론 사업화 아이템 (M300 RTK + P1 기준)</h3>
+  <div class="tbl"><table>
+    <tr><th>코드</th><th>아이템</th><th>필요 장비</th><th>고객</th><th>과금 구조(가설)</th><th>착수 시점</th></tr>
+    <tr><td>D1</td><td><b>암반사면 절리 자동분석 리포트</b>: P1 3D 모델 → 불연속면 자동 추출 → 평사투영·안정성 → 보고서</td><td>보유 장비</td><td>급경사지 관리 지자체, 도로·철도 발주처, 채석장·광산, 안전진단사</td><td>사면 1개소당 용역(예: 200만~600만 원) + 연 2~4회 반복 측정 구독</td><td><span class="pill g">즉시</span></td></tr>
+    <tr><td>D2</td><td><b>시추 위치 드론 시준 + as-drilled 기록</b>: 플랫폼의 시추계획 좌표를 Pilot 2로 현장 표시, 실제 좌표·사진 자동 기록</td><td>보유 장비</td><td>지반조사 업체, 설계사, 공공 발주처</td><td>공(孔)당 과금 또는 현장 패키지(시추계획 + 시준 + 보고서)</td><td><span class="pill g">즉시</span></td></tr>
+    <tr><td>D3</td><td><b>시추 전 지표 지질 매핑</b>: 노두·암상 경계 AI 분류와 지질도 대조로 시추 위치·수량 최적화</td><td>보유 장비 + AI 모델</td><td>개발사업자, 대규모 부지 설계사</td><td>현장당 사전조사 용역. 시추 공 수 절감분을 가치로 제시</td><td><span class="pill">6개월</span></td></tr>
+    <tr><td>D4</td><td><b>대절토·터파기 굴착면 지질 기록 디지털화</b>: 공정 단계별 촬영 → 굴착면 3D·지질 변화 감지 → 설계 대비 차이 경보</td><td>보유 장비</td><td>시공사, 감리단</td><td>현장당 월 구독</td><td><span class="pill">6개월</span></td></tr>
+    <tr><td>D5</td><td><b>강우 후 사면 변화 탐지</b>: 반복 DSM 차분으로 변위·유실토량 산출, 재난 보고</td><td>보유 장비(LiDAR 추가 시 정확도 향상)</td><td>지자체 재난부서, 산림·도로 관리기관</td><td>연간 모니터링 계약 + 긴급 출동 단가</td><td><span class="pill">6개월</span></td></tr>
+    <tr><td>D6</td><td><b>확장 센서 패키지</b>: LiDAR(식생 하부 지형), 열화상(용출수), 자력(단층·광체), GPR(얕은 기반암·공동)</td><td>임대·제휴 후 단계적 구매</td><td>광산, 해상·육상 풍력 부지, 지하안전 평가</td><td>프로젝트 단가. 센서별 협력사와 수익 배분</td><td><span class="pill o">12개월+</span></td></tr>
+  </table></div>
+  <div class="callout"><b>데이터 루프:</b> D1~D5에서 쌓이는 절리·암상·시추 좌표·굴착면 데이터는 다시 플랫폼의 지질분석 보고서와 3D 지반 모델 학습에 들어갑니다. 무료 공공 지질도에는 없는 “현장 실측 데이터”가 쌓일수록 경쟁사가 따라오기 어려워집니다.</div>
+  <div class="callout warn"><b>제도 확인 필요:</b> 드론 측량 성과를 대가를 받고 제공하려면 공간정보관리법상 측량업 등록 여부, 비행 승인·촬영 허가(군사·보호구역), 지반조사 보고서의 기술사 서명 요건을 사전에 확인해야 합니다. 위 가격은 해외·유사 용역을 참고한 가설이며 엔지니어링 대가 기준과 시장 단가로 검증이 필요합니다.</div>
+
+  <h3>차별화 포인트</h3>
+  <ul>
+    <li><b>현장 데이터 루프:</b> 지질도(공공) → 시추계획 → 드론 시준 → 코어 AI → 3D → 보고서로 이어지는 흐름은 국내외 어느 한 회사도 한 번에 제공하지 않습니다. 현장에서 쌓이는 코어·주상도 데이터가 시간이 갈수록 무료 공공데이터와의 격차(해자)가 됩니다.</li>
+    <li><b>절대좌표·실시간:</b> 모든 산출물을 절대좌표(EPSG:5186/4326)로 관리해 드론·측량·BIM과 바로 연결됩니다.</li>
+    <li><b>보고서 품질:</b> 사용자들이 지금 QGIS로 손으로 하는 “지질 항목 작성”을 자동화하므로 도입 효과를 시간으로 바로 증명할 수 있습니다.</li>
+    <li><b>AI Agent 구조:</b> 데이터 수집, 지질 해석, 시추계획, 보고서 작성을 기능별 Agent로 분리해 상품별로 켜고 끄는 과금이 쉽습니다.</li>
+  </ul>
+
+  <h3>리스크와 대응</h3>
+  <div class="tbl"><table>
+    <tr><th>리스크</th><th>대응</th></tr>
+    <tr><td>공공 무료 서비스와 경쟁(KIGAM 가시화, JIS, EIASS)</td><td>“보기”가 아니라 “판단·보고서·현장”으로 포지셔닝, 공공 데이터는 오히려 입력으로 적극 활용</td></tr>
+    <tr><td>데이터 라이선스(상업 이용 범위)</td><td>데이터셋별 라이선스 확인 및 KIGAM에 상업 서비스 활용 서면 질의, 협력기업(OK Lab) 등록 검토</td></tr>
+    <tr><td>1:5만 축척 한계로 인한 오판 책임</td><td>보고서에 축척·신뢰도 등급 표시, 필지 판정은 시추 데이터가 있을 때만 제공, 면책·전문가 검토 단계 분리</td></tr>
+    <tr><td>법정 서명·자격(지반조사·기술사)</td><td>자동 보고서는 “사전검토”로 정의, 법정 보고서는 제휴 기술사 서명 구조</td></tr>
+    <tr><td>3D 국가 지질정보 공개 시 범용화</td><td>현장 코어·드론 데이터 축적과 AI 모델로 차별, 공개 3D는 즉시 흡수</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="no">08</span>주간회의 안건 제안</h2>
+  <ol>
+    <li>KIGAM에 데이터 상업 활용 범위 서면 질의 및 협력기업(OK Lab) 참여 여부 결정</li>
+    <li>국토지반정보 포털 시추 DB 연동 가능성 검토(필지 단위 판단의 핵심 데이터)</li>
+    <li>파일럿 고객 선정: 환경영향평가 대행사 1~2곳에 “지형·지질 항목 자동작성” 무료 시범</li>
+    <li>가격 가설 검증: 건당 보고서와 SaaS 좌석 가격에 대한 인터뷰 5건</li>
+    <li>드론 D1(절리 자동분석) 시범 사면 1곳 선정 및 기존 특허(KR101891087B1) 회피 설계 검토</li>
+    <li>드론 측량 성과 유상 제공을 위한 측량업 등록 요건 확인</li>
+    <li>월간 동향 Agent 감시 대상 추가: 루미르 드론 SAR, SPH Engineering(드론 GPR·자력), Terra Drone, MOJA, 삼안 GAIA, 地盤ネット, Seequent OpenGround, Datarock, BGS GeoSure, KIGAM 3D 지질정보체계</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="no">09</span>출처</h2>
+  <div class="src">
+    <p>지오빅데이터 오픈플랫폼 소개: <a href="https://data.kigam.re.kr/about/info?lang=ko">data.kigam.re.kr/about/info</a> · 데이터 활용지원 게시판: <a href="https://data.kigam.re.kr/share/requests">data.kigam.re.kr/share/requests</a> (2026-12-01 열람)</p>
+    <p>헬로디디(2022-02-03, 플랫폼 소개): <a href="https://www.hellodd.com/news/articleView.html?idxno=95768">hellodd.com/…95768</a> · 헬로디디(2025-07-21, 협력기업 간담회): <a href="https://www.hellodd.com/news/articleView.html?idxno=108595">hellodd.com/…108595</a></p>
+    <p>아시아경제(2026-09-10, 국가기본지질도 완간): <a href="https://view.asiae.co.kr/article/2026090915411946811">view.asiae.co.kr/…</a> · 서울경제(2026-09-10): <a href="https://www.sedaily.com/article/20089631">sedaily.com/article/20089631</a></p>
+    <p>헤럴드경제(2026-10-30, 데이터 MOU): <a href="https://biz.heraldcorp.com/article/10920754">biz.heraldcorp.com/article/10920754</a> · 에너지신문: <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=229386">energy-news.co.kr/…229386</a> · 비건뉴스(2026-11-29, 지질도 축척 주의): <a href="https://www.vegannews.co.kr/news/article.html?no=413403">vegannews.co.kr/…413403</a></p>
+    <p>MOJA 출시(서플, 2026-08-26): <a href="https://supple.kr/news/cmt9u7wsw004wff6bae5op26o">supple.kr/…</a> · 삼안 GAIA(엔지니어링데일리, 2023-10-13): <a href="https://www.engdaily.com/news/articleView.html?idxno=16976">engdaily.com/…16976</a> · 인텔리지오(고려대 TLO): <a href="https://tlo.korea.ac.kr/partnership/1353">tlo.korea.ac.kr/partnership/1353</a></p>
+    <p>국토부 지반침하 위험지도(EBN, 2025-05-27): <a href="https://www.ebn.co.kr/news/articleView.html?idxno=1664316">ebn.co.kr/…1664316</a></p>
+    <p>BGS GeoSure: <a href="https://www.bgs.ac.uk/datasets/geosure/">bgs.ac.uk/datasets/geosure</a> · HouseCheckup 가격: <a href="https://housecheckup.co.uk/compare/groundsure">housecheckup.co.uk</a> · Seequent 라이선스: <a href="https://seequent.com/pricing">seequent.com/pricing</a> · OpenGround: <a href="https://www.seequent.com/products-solutions/openground/">seequent.com/…/openground</a> · G-Cloud 14 OpenGround 가격표: <a href="https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/711959/993037951063226-pricing-document-2024-04-30-0928.pdf">digitalmarketplace (PDF)</a></p>
+    <p>地盤ネット(President, 2017 광고기사): <a href="https://president.jp/articles/-/21644">president.jp/articles/-/21644</a> · 내각관방 민간사례: <a href="https://www.cas.go.jp/jp/seisaku/kokudo_kyoujinka/minkan_torikumi/pdf/2143.pdf">cas.go.jp (PDF)</a> · Datarock: <a href="https://www.imdex.com/software/datarock">imdex.com/software/datarock</a> · 프랑스 ERP: <a href="https://www.justice.fr/fiche/diagnostic-immobilier-etat-risques">justice.fr</a> · Generali: <a href="https://www.generali.fr/actu/achat-immobilier-exposition-risques-naturels/">generali.fr</a></p>
+    <p>드론 사례: KIGAM 칼럼 <a href="https://www.kigam.re.kr/gallery.es?mid=a10703020000&bid=0004&list_no=2743&act=view">kigam.re.kr (드론·3D프린트 지질조사)</a> · 특허 <a href="https://patents.google.com/patent/KR101891087B1/ko">KR101891087B1</a> · MDPI Drones 2023 <a href="https://mdpi.com/2504-446X/7/3/198">M300+P1 고사면 절리 분석</a> · Heliguy <a href="https://www.heliguy.com/blogs/posts/mapping-with-the-m300-rtk-and-p1/">M300 RTK + P1 시험</a> · SPH Engineering <a href="https://www.sphengineering.com/applications/drone-geophysical-site-investigation">드론 지구물리</a>, <a href="https://www.sphengineering.com/applications/subsurface-void-hazard-detection">공동 탐지</a>, <a href="https://www.sphengineering.com/applications/drone-magnetic-survey-mineral-exploration">드론 자력</a> · Terra Drone <a href="https://terra-drone.net/global/solution/survey/">survey</a> · Toda Construction <a href="https://dronelife.com/2025/04/09/drones-go-underground-japans-toda-construction-uses-uavs-to-inspect-tunnel-faces/">DroneLife 2025</a> · 루미르 <a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=242475">Businesskorea 2025</a> · 비젼테크 <a href="https://visiontech.co.kr/service/service03.php">visiontech.co.kr</a> · 씨엘파트너 <a href="https://www.clpartner.com/">clpartner.com</a></p>
+  </div>
+</section>
+
+<footer>GeoSafe 지반안전 기본계획 플랫폼 · 사업화 조사 보고서 · 2026-12-01</footer>
+</div>
+</body>
+</html>
