@@ -19,6 +19,7 @@ DEFAULT_MODULES = (
     "risk",
     "boring",
     "viz",
+    "geo_expert",
     "report",
 )
 

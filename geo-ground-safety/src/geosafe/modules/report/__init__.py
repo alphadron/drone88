@@ -20,8 +20,9 @@ class ReportService:
 
     def build(self, site: Site) -> Report:
         st = self.ctx.store
+        extra = self.ctx.service("geo_expert").combined_sections(site.site_id) if self.ctx.has("geo_expert") else []
         return build_report(site, st.repo("geology").get(site.site_id), st.repo("risk").get(site.site_id),
-                            st.repo("boring_plans").get(site.site_id))
+                            st.repo("boring_plans").get(site.site_id), extra_sections=extra)
 
 
 class ReportModule(FeatureModule):
