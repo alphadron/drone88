@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIGAM AI 활용사례 전수조사</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --ink:#1a2230; --muted:#5b6676; --line:#d9dee5; --bg:#ffffff; --soft:#f4f6f8;
+  --brand:#1f4e79; --brand2:#2e7d6b; --accent:#c8762b; --warn:#b03a2e;
+  --h1:#0f2a44;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--ink:#e6e9ee;--muted:#a7b0bd;--line:#2f3a48;--bg:#121820;--soft:#1a222c;--brand:#7fb0de;--brand2:#6cc3ad;--accent:#e3a061;--warn:#e07a6f;--h1:#dbe7f3}
+}
+:root[data-theme="dark"]{--ink:#e6e9ee;--muted:#a7b0bd;--line:#2f3a48;--bg:#121820;--soft:#1a222c;--brand:#7fb0de;--brand2:#6cc3ad;--accent:#e3a061;--warn:#e07a6f;--h1:#dbe7f3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:"Noto Sans KR","WenQuanYi Zen Hei",sans-serif;font-size:10.5pt;line-height:1.65;word-break:keep-all}
+.page{max-width:880px;margin:0 auto;padding:28px 16px 48px}
+h1,h2,h3{color:var(--h1);line-height:1.3}
+h2{font-size:15pt;margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--brand)}
+h2 .no{color:var(--brand);margin-right:8px}
+h3{font-size:12pt;margin:20px 0 6px}
+p{margin:6px 0}
+small,.muted{color:var(--muted)}
+.cover{border-left:8px solid var(--brand);padding:18px 22px;background:var(--soft);border-radius:4px}
+.cover .kicker{font-size:9pt;letter-spacing:.08em;color:var(--brand2);font-weight:700}
+.cover h1{font-size:21pt;margin:6px 0 8px;font-weight:900}
+.cover .meta{font-size:9.5pt;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.kpi{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg)}
+.kpi b{display:block;font-size:19pt;color:var(--brand);line-height:1.1}
+.kpi span{font-size:8.8pt;color:var(--muted)}
+.box{border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:12px 0;background:var(--soft)}
+.box.key{border-left:5px solid var(--brand2)}
+.box.warn{border-left:5px solid var(--accent)}
+ul{margin:6px 0 6px 18px;padding:0}
+li{margin:2px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:9pt}
+th,td{border:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left}
+th{background:var(--soft);color:var(--h1);font-weight:700}
+td.c,th.c{text-align:center}
+.tag{display:inline-block;font-size:8pt;padding:1px 7px;border-radius:10px;border:1px solid var(--line);margin:0 2px 2px 0;white-space:nowrap}
+.tag.ai{background:#e3eef8;border-color:#b9d2ea;color:#1f4e79}
+.tag.na{background:#f1f1f1;color:#666}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.ai{background:#1e3247;border-color:#2f4e6d;color:#bcd6f0}:root:not([data-theme="light"]) .tag.na{background:#252c35;color:#aab}}
+.case{border:1px solid var(--line);border-radius:6px;margin:14px 0;page-break-inside:avoid;break-inside:avoid}
+.case header{display:flex;gap:10px;align-items:baseline;padding:8px 14px;background:var(--soft);border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}
+.case header .id{font-weight:900;color:var(--brand);min-width:38px}
+.case header .t{font-weight:700}
+.case .body{padding:8px 14px 10px}
+.case dl{display:grid;grid-template-columns:92px 1fr;gap:3px 10px;margin:0}
+.case dt{color:var(--muted);font-size:9pt}
+.case dd{margin:0}
+.case .imp{margin-top:6px;padding:6px 10px;border-left:3px solid var(--brand2);background:rgba(46,125,107,.07)}
+.matrix td{text-align:center;font-weight:700}
+.m3{background:#1f4e79;color:#fff}.m2{background:#7aa6cf;color:#fff}.m1{background:#dbe7f3;color:#1f4e79}.m0{color:#aaa}
+.bar{height:9px;background:var(--brand);border-radius:2px}
+.figure{margin:10px 0}
+.figure svg{width:100%;height:auto}
+.src{font-size:8.5pt;color:var(--muted)}
+footer{margin-top:36px;padding-top:10px;border-top:1px solid var(--line);font-size:8.5pt;color:var(--muted)}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.case dl{grid-template-columns:1fr}table{font-size:8.4pt}}
+@page{size:A4;margin:16mm 14mm 16mm}
+@media print{.page{max-width:none;padding:0}h2,h3{break-after:avoid}h3+table,h3+ul{break-before:avoid}.case,.box,table{break-inside:avoid}.pb{break-before:page}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<section class="cover">
+  <div class="kicker">GEOSAFE 지반안전 기본계획 플랫폼 · 기술조사 보고서 No.R-2026-12-01</div>
+  <h1>KIGAM 지오빅데이터 오픈플랫폼<br>AI·데이터 활용사례 전수조사 보고서</h1>
+  <div class="meta">조사일 2026-12-01 · 조사 대상: data.kigam.re.kr 「데이터 활용사례」 갤러리 및 「지질자원데이터 경진대회 우수수상작」 전 게시물 · 원문 최종보고서 PDF 11건 본문 분석 포함</div>
+</section>
+
+<div class="kpis">
+  <div class="kpi"><b>17</b><span>전수 확인 게시물<br>(갤러리 6 + 수상작 11)</span></div>
+  <div class="kpi"><b>15</b><span>고유 사례<br>(중복 2건 통합)</span></div>
+  <div class="kpi"><b>9</b><span>AI·머신러닝 적용 사례</span></div>
+  <div class="kpi"><b>11</b><span>원문 최종보고서<br>본문 분석 건수</span></div>
+</div>
+
+<h2><span class="no">1</span>핵심 요약</h2>
+<div class="box key">
+<ul>
+  <li><b>게시물 규모는 작지만 기술 밀도는 높습니다.</b> 갤러리는 6건(1페이지, 2021-11 이후 신규 없음), 경진대회 우수수상작은 11건(2021~2023년, 2페이지)이며 모두 확인했습니다. 동일 작품 중복 2건을 합치면 고유 사례는 15건이고, 그중 9건이 AI·머신러닝을 실제로 적용했습니다.</li>
+  <li><b>AI 기법은 영상 분할(U-Net·GAN), 객체 탐지(YOLOv5), 시계열 예측(LSTM), 표 데이터 회귀·분류(RF·DNN·CART), 대화형 챗봇</b>의 다섯 계열로 정리됩니다. 지반공학과 직접 맞닿는 것은 <b>절리선 자동 분할(R-DoGAN)</b>, <b>산사태 취약성 매핑(Modified U-Net)</b>, <b>현장 암석 분류(YOLOv5 + Jetson Nano)</b>, <b>검층 누락 물성 추론(S파 속도)</b>의 4건입니다.</li>
+  <li><b>공백 영역이 분명합니다.</b> 15건 중 시추 계획·보링 배치 최적화, 시추코어 주상도 자동화, 굴착·대절토 안정성 해석, 3D 지반 모델링을 다룬 사례는 <b>한 건도 없습니다</b>. 우리 플랫폼의 핵심 기능이 KIGAM 생태계에서 선점 가능한 영역이라는 근거입니다.</li>
+  <li><b>바로 가져다 쓸 수 있는 요소</b>: ① 지질도(1:25만) 오픈API의 타 기관 서비스 연계 방식(생태공간정보서비스), ② 암석 이미지·노두 사진 DOI 데이터셋(학습데이터), ③ 절리 분할·암종 분류 모델 구조와 성능 기준선(IoU 0.45, mAP 0.81)을 우리 드론·코어 AI 모듈의 벤치마크로 채택할 수 있습니다.</li>
+  <li><b>사업화 제안</b>: 사례 분석에서 도출한 5개 서비스 라인(§5)을 제안하며, 우선순위는 <b>드론 절리·사면 리스크 진단</b> → <b>코어사진 AI 주상도</b> → <b>강우·침수 연계 굴착 안전 모니터링</b> 순입니다.</li>
+</ul>
+</div>
+
+<h2><span class="no">2</span>조사 범위와 방법</h2>
+<table>
+<tr><th style="width:22%">구분</th><th>내용</th></tr>
+<tr><td>조사 대상</td><td>① 데이터 활용사례 갤러리 <span class="src">data.kigam.re.kr/gallery</span> — "총 6건", 페이지 1/1<br>② 지질자원데이터 경진대회 우수수상작 <span class="src">data.kigam.re.kr/competition</span> — "총 11건", 페이지 1~2<br>※ 사용자 안내 주소는 ①이며, ①의 AI 게시물 대부분이 경진대회 출품작이므로 원문이 있는 ②까지 포함해 전수조사했습니다.</td></tr>
+<tr><td>수집 항목</td><td>게시 메타데이터(등록구분·활용구분·활용 데이터셋·활용내용), 게시 이미지(발표 슬라이드), 최종보고서 PDF 본문(목차·데이터·모델·성능·결론)</td></tr>
+<tr><td>분석 방법</td><td>사례별 목적 → 데이터 → AI 기법 → 정량 결과 → 우리 플랫폼 시사점 순으로 구조화하고, 플랫폼 6개 모듈과의 연관도를 0~3점으로 평가(§4)</td></tr>
+<tr><td>한계</td><td>갤러리 #12(산사태 U-Net), #13(Cat2Vec)은 원문 PDF가 없어 게시 슬라이드 1장 기준으로 정리했습니다. PDF는 텍스트 기준으로 분석했으며 그림 속 수치는 본문에 기재된 값만 인용했습니다. 2024년 이후 수상작은 사이트에 아직 게시되지 않았습니다.</td></tr>
+</table>
+
+<h3>2.1 전체 게시물 목록 (17건 → 고유 15건)</h3>
+<table>
+<tr><th class="c">ID</th><th>제목(요약)</th><th class="c">연도·부문</th><th>AI 기법</th><th class="c">구분</th></tr>
+<tr><td class="c">C20<br><small>=G14</small></td><td>딥러닝 기반 셰일가스 미래 생산량 예측</td><td class="c">2021 분석활용 대상</td><td>LSTM, Random Forest</td><td class="c"><span class="tag ai">AI</span></td></tr>
+<tr><td class="c">G13</td><td>범주형 변수 임베딩(Cat2Vec) 활용 몬트니 셰일 누적생산량 예측</td><td class="c">2021 우수작</td><td>Cat2Vec, RF, DNN</td><td class="c"><span class="tag ai">AI</span></td></tr>
+<tr><td class="c">G12</td><td>Modified U-Net 회귀 모델을 활용한 산사태 취약성 매핑</td><td class="c">2021 우수작</td><td>Modified U-Net(회귀)</td><td class="c"><span class="tag ai">AI</span></td></tr>
+<tr><td class="c">C21</td><td>인공지능 기반 추론 모형을 활용한 S파 속도 예측</td><td class="c">2021 AI지정 대상</td><td>ANN, CNN, ResNet</td><td class="c"><span class="tag ai">AI</span></td></tr>
+<tr><td class="c">C22</td><td>머신러닝 모델을 이용한 광산 운반시스템 예측과 문제 진단</td><td class="c">2021 AI자유 대상</td><td>DNN, CART, SVM, kNN, RF, GNB + 이산사건 시뮬레이션</td><td class="c"><span class="tag ai">AI</span></td></tr>
+<tr><td class="c">C30</td><td>YOLO 딥러닝 알고리즘을 활용한 암석 분류</td><td class="c">2022 데이터활용 대상</td><td>YOLOv5, Jetson Nano(엣지)</td><td class="c"><span class="tag ai">AI</span></td></tr>
+<tr><td class="c">C31</td><td>R-DoGAN: GAN 인지 손실함수·DoG 멀티스케일 입력 절리선 분할</td><td class="c">2022 AI 대상</td><td>GAN(RV-GAN 기반), DoG 피라미드</td><td class="c"><span class="tag ai">AI</span></td></tr>
+<tr><td class="c">C33</td><td>TerraSAR-X 영상 및 modified U-Net을 이용한 홍수 변화 탐지</td><td class="c">2022 AI 최우수</td><td>Modified U-Net(다중스케일 인코더)</td><td class="c"><span class="tag ai">AI</span></td></tr>
+<tr><td class="c">C38</td><td>AI 지질 챗봇 개발 및 메타버스 야외 가상지질학습장 구축</td><td class="c">2023 아이디어 대상</td><td>지식기반 챗봇, VR/AR, 메타버스</td><td class="c"><span class="tag ai">AI</span></td></tr>
+<tr><td class="c">C40</td><td>전공학습을 위한 지질 조사 야장 앱(FieldGeoLog)</td><td class="c">2023 우수상</td><td>— (GPS·지질도 실시간 열람)</td><td class="c"><span class="tag na">데이터</span></td></tr>
+<tr><td class="c">G7</td><td>생태공간정보서비스(국립생태원 에코뱅크)</td><td class="c">2021 기관</td><td>— (지질도 1:25만 오픈API 연계)</td><td class="c"><span class="tag na">데이터</span></td></tr>
+<tr><td class="c">C15<br><small>=G11</small></td><td>지오빅데이터를 활용한 고등학교 지구과학 교수-학습자료 개발</td><td class="c">2021 아이디어 대상</td><td>— (앱·활동지)</td><td class="c"><span class="tag na">데이터</span></td></tr>
+<tr><td class="c">G4</td><td>교육과정 연계 원격학습용 VR 자료 제작·공유(지오빅에듀)</td><td class="c">2021 우수작</td><td>— (VR)</td><td class="c"><span class="tag na">데이터</span></td></tr>
+<tr><td class="c">C32</td><td>지오 빅데이터의 중등교육 지오리터러시 재구성</td><td class="c">2022 데이터활용 최우수</td><td>—</td><td class="c"><span class="tag na">데이터</span></td></tr>
+<tr><td class="c">C39</td><td>대국민 소통강화를 위한 지오빅데이터 모바일 게임</td><td class="c">2023 우수상</td><td>—</td><td class="c"><span class="tag na">데이터</span></td></tr>
+</table>
+<p class="src">ID: G = 갤러리 게시번호(/gallery/n), C = 수상작 게시번호(/competition/n). G14와 C20, G11과 C15는 같은 작품입니다.</p>
+
+<div class="figure">
+<svg viewBox="0 0 760 150" role="img" aria-label="AI 기법 계열별 사례 수">
+  <style>.l{font:12px 'Noto Sans KR',sans-serif;fill:currentColor}.v{font:700 12px 'Noto Sans KR',sans-serif;fill:currentColor}</style>
+  <g style="color:var(--ink)">
+  <text class="l" x="0" y="20">영상 분할 (U-Net·GAN)</text><rect x="210" y="8" width="330" height="16" rx="2" fill="#1f4e79"/><text class="v" x="548" y="21">3건 · G12, C31, C33</text>
+  <text class="l" x="0" y="46">표 데이터 회귀·분류</text><rect x="210" y="34" width="330" height="16" rx="2" fill="#2e7d6b"/><text class="v" x="548" y="47">3건 · G13, C21, C22</text>
+  <text class="l" x="0" y="72">시계열 예측 (LSTM)</text><rect x="210" y="60" width="110" height="16" rx="2" fill="#7aa6cf"/><text class="v" x="328" y="73">1건 · C20</text>
+  <text class="l" x="0" y="98">객체 탐지 (YOLO·엣지)</text><rect x="210" y="86" width="110" height="16" rx="2" fill="#c8762b"/><text class="v" x="328" y="99">1건 · C30</text>
+  <text class="l" x="0" y="124">대화형 AI (챗봇)</text><rect x="210" y="112" width="110" height="16" rx="2" fill="#8a6bb0"/><text class="v" x="328" y="125">1건 · C38</text>
+  </g>
+</svg>
+<p class="src">그림 1. AI 적용 9건의 기법 계열 분포</p>
+</div>
+
+<h2 class="pb"><span class="no">3</span>사례별 상세 분석 (AI 적용 9건)</h2>
+
+<div class="case"><header><span class="id">C31</span><span class="t">R-DoGAN — 암반 이미지 절리선 자동 분할</span></header><div class="body"><dl>
+<dt>목적</dt><dd>수작업 절리 조사의 시간·비용·접근성 한계를 극복하기 위해 암반면 사진에서 절리선을 자동 분할</dd>
+<dt>데이터</dt><dd>KIGAM 제공 디지털카메라 암반 이미지 150장 + 절리 라벨(관악산·북한산·동해·포천·정선 일대). 140장 학습/10장 테스트, 256×256 분할·회전·대비 증강으로 학습 패치 11,624장</dd>
+<dt>기법</dt><dd>안구혈관 분할 SOTA인 RV-GAN을 기반으로 ① 판별기 고차원 특성맵을 이용한 <b>GAN 인지 손실함수(perceptual loss)</b>, ② SIFT에서 착안한 <b>DoG 멀티스케일 경계 입력</b>을 결합. TensorFlow/Keras, 20 epoch</dd>
+<dt>결과</dt><dd>평탄 이미지: R-GAN IoU <b>0.453</b>, Precision 0.532 (기존 Byun et al. IoU 0.380). 비평탄 이미지: R-GAN IoU 0.345 (Lee et al. 0.321). DoG 입력은 Recall만 향상(0.794)되고 IoU는 개선되지 않음</dd>
+</dl>
+<div class="imp"><b>시사점</b> — 드론 사면·절취면 촬영 영상에 그대로 적용 가능한 구조입니다. 분할된 절리선에 드론 RTK 절대좌표와 3D 메시를 결합하면 주향·경사, 간격, 연장성을 자동 산출해 <b>평사투영(SMR·Q값) 기반 사면 안정 1차 판정</b>까지 연결할 수 있습니다. 같은 모델을 시추코어 사진에 적용하면 <b>균열 위치 → RQD 자동 산정</b>이 가능합니다. 성능 기준선은 IoU 0.45로 잡습니다.</div></div></div>
+
+<div class="case"><header><span class="id">G12</span><span class="t">Modified U-Net 회귀 모델을 활용한 산사태 취약성 매핑</span></header><div class="body"><dl>
+<dt>목적</dt><dd>강원도 지역 산사태 취약성(연속값) 지도 제작</dd>
+<dt>데이터</dt><dd>강원도 1:5만 수치지질도, 선구조 분석도(KIGAM) + DEM 파생인자(표고·경사·경사향·곡률·SPI·TWI·TPI) + Landsat-8 NDVI·NDWI. 벡터는 30 m×30 m 래스터로 변환해 다채널 입력 구성</dd>
+<dt>기법</dt><dd>분류가 아닌 <b>회귀형 Modified U-Net</b>으로 픽셀별 취약성 점수 출력(서울시립대 공간정보공학과)</dd>
+<dt>결과</dt><dd>게시 슬라이드에는 입력 전처리 흐름만 공개, 정량 성능 수치는 미공개(원문 PDF 미게시)</dd>
+</dl>
+<div class="imp"><b>시사점</b> — 우리 「지질분석」 모듈의 <b>사면·대절토 위험 레이어</b>에 가장 직접적으로 쓰이는 사례입니다. 동일한 입력 스택(지질도 + 선구조 + DEM 파생인자 + 식생지수)을 EPSG:5186 30 m 격자로 표준화하고, 드론 DSM(수 cm급)으로 국지 해상도를 높이면 공사 구역 단위의 <b>절토 사면 취약도 지도</b>를 자동 생성할 수 있습니다.</div></div></div>
+
+<div class="case"><header><span class="id">C30</span><span class="t">YOLOv5 기반 현장 암석 분류 + Jetson Nano 엣지 추론</span></header><div class="body"><dl>
+<dt>목적</dt><dd>야외 현장에서 같은 암석이라도 다양한 외형을 보이는 문제를 딥러닝 객체 탐지로 자동 분류</dd>
+<dt>데이터</dt><dd>지오빅데이터 오픈플랫폼 암석 사진 DOI 데이터셋(역암·사암·이암·현무암·화강암·편마암) 935장, 학습:검증:테스트 = 7:2:1, LabelImg 라벨링</dd>
+<dt>기법</dt><dd>YOLOv5(batch 16, epoch 100, Google Colab 학습) → <b>Jetson Nano</b> 탑재로 현장 촬영 이미지 실시간 추론</dd>
+<dt>결과</dt><dd>퇴적암 3종 mAP@.5: 역암 0.96, 사암 0.81, 이암 0.87. 6종 통합 mAP 0.81(사암 0.62 최저). 실사진 현장 테스트 정확도 82.4~100%(역암 100, 사암 92.3, 화강암 90.5, 이암 88.9, 현무암 82.9, 편마암 82.4%)</dd>
+</dl>
+<div class="imp"><b>시사점</b> — 「드론 시준·현장 촬영」과 「코어사진 AI」 모듈에 그대로 이식 가능한 파이프라인입니다. Jetson급 엣지 보드를 드론 또는 현장 태블릿에 탑재하면 <b>통신 없이 현장 즉시 암종 판정</b>이 됩니다. 다만 화강암↔편마암, 사암↔이암 혼동이 확인되었으므로 코어 적용 시 <b>풍화등급·색상·조직</b> 라벨을 추가하고 다중 시점 촬영을 표준화해야 합니다.</div></div></div>
+
+<div class="case"><header><span class="id">C21</span><span class="t">인공지능 기반 추론 모형을 활용한 S파 속도(DTS) 예측</span></header><div class="body"><dl>
+<dt>목적</dt><dd>비용·공내 상태 문제로 누락된 전단파 검층(DTS)을 다른 검층으로 추론</dd>
+<dt>데이터</dt><dd>북해 Volve 유전 시추공 5개(15_9-F-1A/1B/1C/11A/11B), 검층 16종(GR·NPHI·RHOB·RT·PEF·DT 등)</dd>
+<dt>기법</dt><dd>3단계 특성 선택(이론 기반 → 상관계수 0.85 이상 중복 제거 → p-value&lt;0.005) + <b>특성 탐색</b>: MD를 경사 보정한 <b>TVD</b>, 누락 DT를 먼저 추정한 뒤 <b>유체 치환(Gassmann)</b>한 DT_FS 생성 → 최종 7개 특성으로 ANN·CNN·ResNet 비교</dd>
+<dt>결과</dt><dd>DT 추정 R² 0.979~0.989. 특성 탐색 적용 시 관심 저류층(Vestland group) NRMSE가 ResNet 1개 공을 제외한 모든 경우 개선</dd>
+</dl>
+<div class="imp"><b>시사점</b> — 「시추계획」 모듈의 핵심 아이디어를 제공합니다. 일부 공에서만 측정된 <b>공내재하·탄성파(Vs)·표준관입(N값)</b>을 다른 공의 저비용 시험값과 위치정보로 추론하면, <b>시험 공수를 줄이면서 Vs30·지반분류</b>를 산정하는 설계 지원이 가능합니다. 특히 "경사 보정 심도(TVD)"처럼 <b>절대좌표 기반 심도 정규화</b>가 성능을 좌우한다는 점은 우리 플랫폼의 절대좌표 원칙과 일치합니다.</div></div></div>
+
+<div class="case"><header><span class="id">C20</span><span class="t">딥러닝 기반 셰일가스 미래 생산량 예측 <small class="muted">(=갤러리 G14)</small></span></header><div class="body"><dl>
+<dt>목적</dt><dd>셰일가스에 부적합한 감퇴곡선(DCA)의 불확실성을 생산이력 기반 딥러닝으로 개선</dd>
+<dt>데이터</dt><dd>KIGAM 「서캐나다 몬트니 셰일가스 월간 생산량」(DOI 10.22747/data.20210629.4140) 1,005개 유정 55,031건 → 전처리 후 941개 유정 45,915건, 유정 단위 80:20 분할</dd>
+<dt>기법</dt><dd>상관분석으로 핵심인자 선정 → 9개 인자조합 × 3·6·12개월 이력 = 27개 케이스, <b>LSTM vs Random Forest</b>, 피크 이전 이력 제거 전처리</dd>
+<dt>결과</dt><dd>최적 Case 6(3): MSE <b>0.0318</b>, R² <b>0.9703</b>, 상대오차 <b>10.5%</b>. 피크 이전 이력 제거로 오차 13.7% 감소, LSTM이 RF 대비 전 케이스 우세, DCA보다 오차 낮음, 무스카(Muskwa) 셰일에 일반화 확인</dd>
+</dl>
+<div class="imp"><b>시사점</b> — 지반 분야에서는 <b>계측 시계열</b>(지하수위·지중경사계·침하판)과 <b>강우</b>를 입력으로 하는 굴착·대절토 변위 예측에 그대로 응용됩니다. "짧은 이력 창이 학습표본을 늘려 성능을 높였다"는 결과는 공사 초기 계측자료가 적은 현장에 유용한 설계 지침입니다.</div></div></div>
+
+<div class="case"><header><span class="id">G13</span><span class="t">범주형 변수 임베딩(Cat2Vec)으로 몬트니 셰일 누적생산량 예측</span></header><div class="body"><dl>
+<dt>목적</dt><dd>지층·운영방식 등 범주형 변수를 수치 임베딩해 누적생산량 예측 정확도 향상</dd>
+<dt>데이터</dt><dd>C20과 동일한 몬트니 월간 생산량 데이터셋</dd>
+<dt>기법</dt><dd>Cat2Vec 임베딩 + Random Forest(트리 수·최대 깊이·피처 비율 튜닝)와 DNN(은닉층 2, 드롭아웃 1, 뉴런 수·드롭아웃·활성함수·학습률 튜닝) 비교</dd>
+<dt>결과</dt><dd>게시 슬라이드에 모델 구조만 공개, 정량 결과 미공개</dd>
+</dl>
+<div class="imp"><b>시사점</b> — 시추 주상도의 <b>지층명·암종·풍화등급·색상</b> 같은 범주형 기재사항을 임베딩하면 시추공 간 지층 대비와 3D 지층 보간의 품질을 높일 수 있습니다. 「3D 지반」 모듈의 지층 경계 추론에 적용할 기법 후보입니다.</div></div></div>
+
+<div class="case"><header><span class="id">C33</span><span class="t">TerraSAR-X 영상과 modified U-Net을 이용한 홍수 변화 탐지</span></header><div class="body"><dl>
+<dt>목적</dt><dd>구름·야간과 무관한 SAR 영상으로 홍수 전후 침수 변화를 자동 탐지</dd>
+<dt>데이터</dt><dd>2008년 7월 미시시피강 범람 TerraSAR-X Stripmap VV 2시기. dB 변환, 99% min-max 정규화, 13,528 패치(학습 8,000/테스트 5,528)</dd>
+<dt>기법</dt><dd>다중 크기 합성곱 인코더를 둔 Modified U-Net으로 수계/비수계 변화 분할, 미학습 신규 지역 추론 검증</dd>
+<dt>결과</dt><dd>Accuracy <b>0.982</b>, 평균 Precision 0.958 / Recall 0.959 / F1 <b>0.958</b>. 그림자·스페클 노이즈 오분류가 잔존</dd>
+</dl>
+<div class="imp"><b>시사점</b> — 「강수 연계 지반안전」 기능에서 <b>집중호우 후 침수·사면 유실 구역을 위성 SAR로 1차 탐지</b>하고, 드론을 해당 좌표로 출동시켜 정밀 촬영하는 <b>위성-드론 연계 워크플로</b>의 근거가 됩니다. 향후 Sentinel-1 InSAR 침하 모니터링과 묶어 굴착 주변 지반침하 감시로 확장할 수 있습니다.</div></div></div>
+
+<div class="case"><header><span class="id">C22</span><span class="t">머신러닝 기반 지하광산 운반시스템 생산량 예측·문제 진단</span></header><div class="body"><dl>
+<dt>목적</dt><dd>트럭 운반 사이클 예측으로 생산량을 예측하고, 운반경로 구간의 이상 상태를 자동 진단</dd>
+<dt>데이터</dt><dd>석회석 지하광산의 블루투스 비콘 + 태블릿 PC 로그 15주(트럭 이동시간, 기온·강수 등). 진단용 6,000건(정상 3,000/비정상 3,000)</dd>
+<dt>기법</dt><dd>DNN 회귀(은닉층 2~9, 노드 20~90 그리드 탐색) + <b>ML–이산사건 시뮬레이션(DES) 연계</b>, 분류는 GNB·kNN·PSO-SVM·RF·CART·DNN을 5겹 교차검증 그리드 서치로 비교</dd>
+<dt>결과</dt><dd>생산량 예측 R²≈0.99, MAPE 2.80%(파쇄기 이용률 MAPE 2.49%), 10일 예측 RMSE 6.92 t. 문제 진단 최적 CART: 정확도 <b>94.6%</b>, 정밀도 93.5%, 재현율 95.7%, F1 94.6%. 저자들이 디지털 트윈 적용을 제안</dd>
+</dl>
+<div class="imp"><b>시사점</b> — 지반 플랫폼의 <b>공정·안전 디지털트윈</b> 설계에 참고할 구조입니다. 터파기 현장의 장비 위치(비콘/GNSS)·계측·강우를 실시간 수집해 ML로 이상을 분류하고 DES로 공정 영향을 시뮬레이션하는 방식은 「현장 모니터링 Agent」의 기본 아키텍처로 채택할 만합니다. 설명 가능한 CART가 최고 성능을 보인 점은 <b>안전 판단 근거를 보고서에 명시해야 하는</b> 우리 용도에 유리합니다.</div></div></div>
+
+<div class="case"><header><span class="id">C38</span><span class="t">AI 지질 챗봇 + 메타버스 야외 가상지질학습장</span></header><div class="body"><dl>
+<dt>목적</dt><dd>야외 학습장 접근이 어려운 교육소외 지역 학생에게 지질 학습 기회 제공</dd>
+<dt>데이터</dt><dd>KIGAM 「한국의 지질노두」 콘텐츠, 공룡발자국 화석 위치정보 오픈API, 지형정보, 지식백과 연계 자료를 교육과정 기준으로 재구성</dd>
+<dt>기법</dt><dd>교육과정 기반 지식베이스를 구축한 질의응답형 AI 챗봇, VR/AR 자료, 메타버스 가상 학습장</dd>
+<dt>결과</dt><dd>초등 4학년 52명 적용, 교사 응답: 활용 용이 95%, 학습효과 높음 85%, 자료 양·수준 적절 80%</dd>
+</dl>
+<div class="imp"><b>시사점</b> — 같은 패턴을 전문가용으로 고도화하면 <b>"지반조사 Q&amp;A Agent"</b>가 됩니다. 지오빅데이터·설계기준(KDS)·과거 보고서를 검색증강생성(RAG)으로 연결하고, 답변마다 <b>출처 DOI·좌표·기준 조항</b>을 인용하도록 설계하면 발주처·감리 응대와 보고서 초안 작성을 자동화할 수 있습니다.</div></div></div>
+
+<h3 class="pb">3.1 비AI 데이터 활용 사례 6건 요약</h3>
+<table>
+<tr><th class="c">ID</th><th>내용</th><th>우리 플랫폼 관점의 쓸모</th></tr>
+<tr><td class="c">G7</td><td>국립생태원 에코뱅크가 <b>지질도(1:25만) 오픈API</b>를 생태자연도 서비스에 중첩 연계</td><td>타 기관 웹GIS가 KIGAM 오픈API를 레이어로 직접 소비하는 운영 사례. 우리 VWorld·QGIS 연동 방식의 레퍼런스이자 기관 연계 영업 근거</td></tr>
+<tr><td class="c">C40</td><td>FieldGeoLog: GPS 기반 실시간 지질도 열람, 암석 시료 데이터 백과, 야외 야장 기록 앱</td><td>드론 시준 현장에서 쓰는 <b>현장 야장·시추 기록 앱</b>과 기능이 겹침. 우리 앱은 RTK 절대좌표·드론 연동·주상도 자동화로 차별화</td></tr>
+<tr><td class="c">C15 (=G11)</td><td>화성암·퇴적암·변성암·화석·광물 사진으로 고교 지구과학 탐구 앱·활동지 제작, 추후 머신러닝 활용 제안</td><td>암석 사진 데이터셋의 교육적 가공 사례. 학습데이터 출처 확인용</td></tr>
+<tr><td class="c">G4</td><td>「한국의 지질노두」로 원격학습용 VR 자료(지오빅에듀) 제작</td><td>3D 지반 시각화의 대중용 표현 방식 참고(C38 저자와 동일)</td></tr>
+<tr><td class="c">C32</td><td>제주 지질 데이터를 중등 교육용 지오리터러시 자료로 재구성</td><td>직접 연관 낮음</td></tr>
+<tr><td class="c">C39</td><td>지오빅데이터 활용 대국민 모바일 게임</td><td>직접 연관 낮음. 공공 홍보 사업 참고</td></tr>
+</table>
+
+<h2 class="pb"><span class="no">4</span>플랫폼 모듈 연계도 매트릭스</h2>
+<p>각 사례가 우리 플랫폼 모듈에 기여하는 정도를 0~3점으로 평가했습니다(3 = 기법·데이터를 바로 이식 가능, 2 = 변형 적용, 1 = 참고, 0 = 무관).</p>
+<table class="matrix">
+<tr><th>사례</th><th>지질분석</th><th>시추계획</th><th>드론 시준·촬영</th><th>코어사진 AI</th><th>3D 지반</th><th>강우·굴착 안전</th><th>합계</th></tr>
+<tr><th>C31 절리 분할</th><td class="m2">2</td><td class="m0">0</td><td class="m3">3</td><td class="m3">3</td><td class="m1">1</td><td class="m2">2</td><td>11</td></tr>
+<tr><th>G12 산사태 U-Net</th><td class="m3">3</td><td class="m1">1</td><td class="m1">1</td><td class="m0">0</td><td class="m1">1</td><td class="m3">3</td><td>9</td></tr>
+<tr><th>C30 YOLO 암석</th><td class="m1">1</td><td class="m0">0</td><td class="m3">3</td><td class="m3">3</td><td class="m0">0</td><td class="m0">0</td><td>7</td></tr>
+<tr><th>C21 S파 추론</th><td class="m1">1</td><td class="m3">3</td><td class="m0">0</td><td class="m0">0</td><td class="m3">3</td><td class="m0">0</td><td>7</td></tr>
+<tr><th>C33 SAR 홍수</th><td class="m1">1</td><td class="m0">0</td><td class="m2">2</td><td class="m0">0</td><td class="m0">0</td><td class="m3">3</td><td>6</td></tr>
+<tr><th>C22 운반 ML+DES</th><td class="m0">0</td><td class="m0">0</td><td class="m1">1</td><td class="m0">0</td><td class="m1">1</td><td class="m3">3</td><td>5</td></tr>
+<tr><th>C20 LSTM 시계열</th><td class="m0">0</td><td class="m0">0</td><td class="m0">0</td><td class="m0">0</td><td class="m0">0</td><td class="m3">3</td><td>3</td></tr>
+<tr><th>G13 Cat2Vec</th><td class="m1">1</td><td class="m1">1</td><td class="m0">0</td><td class="m0">0</td><td class="m2">2</td><td class="m0">0</td><td>4</td></tr>
+<tr><th>C38 AI 챗봇</th><td class="m2">2</td><td class="m1">1</td><td class="m0">0</td><td class="m0">0</td><td class="m0">0</td><td class="m0">0</td><td>3</td></tr>
+<tr><th>합계</th><td>11</td><td>6</td><td>10</td><td>6</td><td>8</td><td>14</td><td></td></tr>
+</table>
+<div class="box warn"><b>읽는 법</b> — 「강우·굴착 안전」(14)과 「지질분석」(11), 「드론」(10)은 공개 사례에서 검증된 기법을 빌려올 수 있는 영역입니다. 반대로 「시추계획」과 「코어사진 AI」(각 6)는 직접 사례가 거의 없어 <b>우리가 원천기술을 만들어야 하는 영역</b>이며, 동시에 특허·경진대회에서 선점 효과가 가장 큰 영역입니다.</div>
+
+<h3>4.1 AI 모듈별 성능 기준선 (공개 사례 인용)</h3>
+<table>
+<tr><th>우리 모듈 기능</th><th>참고 사례</th><th>공개 성능</th><th>우리 목표(1차)</th></tr>
+<tr><td>드론·코어 영상 절리/균열 분할</td><td>C31 R-DoGAN</td><td>IoU 0.453, Precision 0.532</td><td>IoU ≥ 0.50, 균열 위치 오차 ≤ 2 cm(코어)</td></tr>
+<tr><td>현장·코어 암종 분류</td><td>C30 YOLOv5</td><td>mAP@.5 0.81(6종), 실사진 82~100%</td><td>mAP ≥ 0.85, 엣지 추론 ≤ 1초/프레임</td></tr>
+<tr><td>사면 취약성 지도</td><td>G12 U-Net 회귀</td><td>미공개</td><td>AUC ≥ 0.85(산사태 이력 대비 검증)</td></tr>
+<tr><td>침수·유실 변화 탐지</td><td>C33 U-Net</td><td>Acc 0.982, F1 0.958</td><td>F1 ≥ 0.90(Sentinel-1 무료 영상 기준)</td></tr>
+<tr><td>계측 시계열 예측</td><td>C20 LSTM</td><td>R² 0.970, 상대오차 10.5%</td><td>7일 예측 상대오차 ≤ 15%</td></tr>
+<tr><td>이상 상태 자동 진단</td><td>C22 CART</td><td>Acc 94.6%, F1 94.6%</td><td>재현율 ≥ 95%(놓침 최소화 우선)</td></tr>
+<tr><td>누락 지반물성 추론</td><td>C21 ANN/CNN/ResNet</td><td>DT R² 0.98~0.99</td><td>Vs·N값 추론 R² ≥ 0.80</td></tr>
+</table>
+<p class="src">목표치는 공개 사례 성능과 지반 실무 요구를 근거로 한 제안값이며, 1차 프로토타입 검증 후 조정합니다.</p>
+
+<h2><span class="no">5</span>사업화 연계 방안</h2>
+<table>
+<tr><th style="width:21%">서비스 라인</th><th>구성(사례 근거)</th><th style="width:20%">고객·수익모델</th><th class="c" style="width:9%">우선순위</th></tr>
+<tr><td><b>① 드론 절리·사면 리스크 진단</b></td><td>드론 RTK 촬영 → 절리 분할(C31) → 3D 메시 상 주향·경사 산출 → 평사투영·SMR 판정, 지질도·선구조·DEM 기반 취약성 레이어(G12) 중첩</td><td>도로·철도 절토 사면 관리기관, 건설사 대절토 현장 / 현장당 진단 용역 + 정기점검 구독</td><td class="c"><b>1</b></td></tr>
+<tr><td><b>② 코어사진 AI 주상도</b></td><td>시추코어 상자 촬영 → 암종 분류(C30) + 균열 분할(C31) → RQD·TCR·암종 자동 기재 → 절대좌표 시추공 DB → 3D 지층 보간(G13 임베딩)</td><td>지반조사 업체, 설계사 / 시추공 건당 과금, SaaS 좌석 요금</td><td class="c"><b>2</b></td></tr>
+<tr><td><b>③ 강우·굴착 안전 모니터링</b></td><td>강우 예보 + 계측 시계열 LSTM 예측(C20) + 이상 진단(C22) + 호우 후 SAR 변화 탐지(C33) → 드론 긴급 출동 좌표 자동 생성</td><td>지자체, 대형 굴착 현장, 감리단 / 월 구독 + 경보 연동</td><td class="c"><b>3</b></td></tr>
+<tr><td><b>④ 시추 최적배치·물성 추론</b></td><td>기존 시추·지질 데이터에서 누락 물성 추론(C21) → 불확실성 지도 → 추가 시추 위치 추천</td><td>발주처·설계사 / 기본계획 단계 컨설팅</td><td class="c">4</td></tr>
+<tr><td><b>⑤ 지반 Q&amp;A·보고서 Agent</b></td><td>지오빅데이터·KDS 기준·과거 보고서 RAG 챗봇(C38 전문화), 근거 인용형 보고서 초안 자동 작성</td><td>모든 고객층 부가기능 / 상위 요금제 포함</td><td class="c">5</td></tr>
+</table>
+
+<h3>5.1 실행 제안</h3>
+<ul>
+  <li><b>학습데이터 확보</b>: KIGAM 암석 사진·노두·암반 이미지 DOI 데이터셋을 데이터 활용지원 신청으로 확보하고(라이선스·출처 표기 확인), 자체 드론·코어 촬영 데이터로 미세조정합니다. C31의 150장 암반 이미지 데이터셋 공개 여부를 KIGAM에 문의할 것을 권합니다.</li>
+  <li><b>경진대회 출품</b>: 공개 수상작에 시추계획·코어 주상도 자동화가 없으므로, 차기 「지질자원 데이터 활용 및 인공지능 경진대회」에 <b>드론+코어 AI 주상도</b>로 출품하면 기술 검증과 KIGAM 협력 채널 확보를 동시에 노릴 수 있습니다.</li>
+  <li><b>특허 검토 포인트</b>: (a) 드론 촬영 코어 이미지의 균열 분할 결과와 시추공 절대좌표·심도를 결합한 RQD 자동 산정 및 3D 지반모델 갱신 방법, (b) 위성 SAR 변화 탐지 결과로 드론 정밀 촬영 경로를 자동 생성하는 연계 방법. C31(GAN 인지 손실·DoG 입력)과 C33(다중스케일 U-Net)은 선행기술로 인용해 청구범위를 차별화해야 합니다.</li>
+  <li><b>Agent 반영</b>: 월간 동향 Agent(market_watch)의 모니터링 대상에 KIGAM 갤러리·수상작 게시판을 추가해 신규 게시물(특히 2024년 이후 수상작 게시)을 자동 감지하도록 합니다.</li>
+</ul>
+
+<h2><span class="no">6</span>결론</h2>
+<p>KIGAM 지오빅데이터 오픈플랫폼에 게시된 AI 활용사례는 수량은 적지만, 절리 분할·암종 분류·취약성 매핑·누락 물성 추론·SAR 변화 탐지 등 <b>지반안전 플랫폼의 구성요소로 바로 쓸 수 있는 검증된 기법과 성능 기준선</b>을 제공합니다. 동시에 시추계획, 코어 주상도, 굴착 안정성, 3D 지반 모델처럼 <b>실무 지반조사의 핵심 흐름은 비어 있어</b>, 드론과 절대좌표를 축으로 이 흐름을 하나로 묶는 우리 플랫폼은 KIGAM 데이터 생태계 안에서 뚜렷한 차별성을 가집니다. 우선 ① 드론 절리·사면 진단과 ② 코어사진 AI 주상도를 1차 사업화 대상으로 권고합니다.</p>
+
+<h3>부록 A. 출처</h3>
+<table>
+<tr><th>ID</th><th>URL</th><th>원문</th></tr>
+<tr><td>G4·G7·G11·G12·G13·G14</td><td>https://data.kigam.re.kr/gallery/{4,7,11,12,13,14}</td><td>게시 메타데이터·슬라이드 이미지</td></tr>
+<tr><td>C15·C20·C21·C22</td><td>https://data.kigam.re.kr/competition/{15,20,21,22}</td><td>2021년 최종보고서 PDF</td></tr>
+<tr><td>C30·C31·C32·C33</td><td>https://data.kigam.re.kr/competition/{30,31,32,33}</td><td>2022년 최종보고서 PDF</td></tr>
+<tr><td>C38·C39·C40</td><td>https://data.kigam.re.kr/competition/{38,39,40}</td><td>2023년 최종보고서 PDF</td></tr>
+</table>
+<p class="src">각 사례의 저작권은 원저자 및 한국지질자원연구원에 있으며, 본 보고서는 내부 기술검토 목적으로 요약·인용했습니다.</p>
+
+<footer>GEOSAFE 지반안전 기본계획 플랫폼 · KIGAM AI 활용사례 전수조사 보고서 · 2026-12-01 · 작성 Claude (drone88 프로젝트)</footer>
+</div>
+</body>
+</html>
